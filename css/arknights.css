@@ -3457,6 +3457,25 @@ body.ak-about-page article {
   font-variant-numeric: tabular-nums;
   color: var(--ak-about-muted);
 }
+.ak-social-unit {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--ak-about-muted);
+}
+.ak-social-src {
+  margin: 1rem 0 0;
+  text-align: right;
+  font-size: 0.75rem;
+  color: var(--ak-about-muted);
+}
+.ak-social-src a {
+  color: var(--ak-about-muted);
+  transition: color 0.2s;
+}
+.ak-social-src a:hover {
+  color: var(--ak-about-accent);
+  background-color: transparent;
+}
 .ak-collapse {
   margin: 1rem 0;
   border: 1px solid var(--ak-about-border);
