@@ -3451,6 +3451,12 @@ body.ak-about-page article {
   width: 100%;
   height: 100%;
 }
+.ak-social-count {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ak-about-muted);
+}
 .ak-collapse {
   margin: 1rem 0;
   border: 1px solid var(--ak-about-border);
