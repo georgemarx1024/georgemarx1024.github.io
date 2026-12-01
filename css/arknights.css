@@ -3505,6 +3505,7 @@ body.ak-about-page article {
 }
 .ak-social-src a {
   color: var(--ak-about-muted);
+  text-decoration: underline;
   transition: color 0.2s;
 }
 .ak-social-src a:hover {
@@ -3552,17 +3553,20 @@ body.ak-about-page article {
   flex: 0 0 auto;
   display: inline-flex;
   stroke: var(--ak-about-muted);
-  transform: rotate(90deg);
-  transition: stroke 0.2s, transform 0.3s ease;
+  opacity: 0;
+  transform: translateX(-0.25rem);
+  transition: stroke 0.2s, opacity 0.25s, transform 0.25s;
+}
+.ak-collapse:not([open]) summary:hover .ak-collapse-arrow {
+  opacity: 1;
+  transform: none;
 }
 .ak-arrow-line {
   transition: opacity 0.3s ease;
 }
 .ak-collapse[open] .ak-collapse-arrow {
-  transform: rotate(-90deg);
-}
-.ak-collapse[open] .ak-arrow-line {
-  opacity: 0;
+  opacity: 1;
+  transform: rotate(90deg);
 }
 .ak-collapse-body {
   padding: 0 0.75rem 0.75rem;
