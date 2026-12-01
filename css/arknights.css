@@ -3427,7 +3427,7 @@ body.ak-about-page article {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 0 0 1rem;
+  margin: 0 0 0.25rem;
   padding: 0.75rem;
   border: 1px solid var(--ak-about-border);
   border-radius: 0.75rem;
@@ -3507,9 +3507,9 @@ body.ak-about-page article {
   color: var(--ak-about-muted);
 }
 .ak-social-src {
-  margin: 1rem 0 0;
+  margin: 0.25rem 0 0;
   text-align: right;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--ak-about-muted);
 }
 .ak-social-src a {
@@ -3610,8 +3610,11 @@ body.ak-about-page article {
 }
 .ak-views-box p .v {
   text-align: right;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--ak-about-muted);
+}
+:root[theme-mode=dark] .ak-views-box .k {
+  color: #fff;
 }
 .ak-timeline {
   position: relative;
