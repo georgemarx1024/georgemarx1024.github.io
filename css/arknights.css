@@ -3313,6 +3313,15 @@ body.ak-about-page article {
   color: var(--ak-about-strong);
   scroll-margin-top: 11rem;
 }
+.ak-stack a {
+  color: var(--ak-about-text);
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.ak-stack a:hover {
+  color: var(--ak-about-accent);
+  background-color: transparent;
+}
 .ak-spoiler {
   display: inline;
   padding: 0 0.25rem;
