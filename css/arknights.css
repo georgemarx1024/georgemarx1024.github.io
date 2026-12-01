@@ -3401,6 +3401,12 @@ body.ak-about-page article {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+:root[theme-mode=dark] .ak-tool-name {
+  color: #fff;
+}
+:root[theme-mode=light] .ak-tool-name {
+  color: #000;
+}
 .ak-tool:hover .ak-tool-name {
   color: var(--ak-about-accent);
 }
@@ -3451,15 +3457,44 @@ body.ak-about-page article {
   width: 100%;
   height: 100%;
 }
+.ak-social-row[data-substats="telegram"] .ak-social-icon {
+  color: #229ed9;
+}
+.ak-social-row[data-substats="coolapk"] .ak-social-icon {
+  color: #2e9e44;
+}
+.ak-social-row[data-substats="bilibili"] .ak-social-icon {
+  color: #fb7299;
+}
+.ak-social-row[data-substats="zhihu"] .ak-social-icon {
+  color: #0084ff;
+}
+:root[theme-mode=dark] .ak-social-name {
+  color: #fff;
+}
+:root[theme-mode=light] .ak-social-name {
+  color: #000;
+}
+.ak-social-row:hover .ak-social-name,
+.ak-social-row:hover .ak-social-count,
+.ak-social-row:hover .ak-social-unit {
+  color: var(--ak-about-accent);
+}
+.ak-social-row[data-substats="github"]:hover .ak-social-icon,
+.ak-social-row[data-substats="steam"]:hover .ak-social-icon,
+.ak-social-row[data-substats="threads"]:hover .ak-social-icon,
+.ak-social-row[data-substats="x"]:hover .ak-social-icon {
+  color: var(--ak-about-accent);
+}
 .ak-social-count {
   margin-left: auto;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   color: var(--ak-about-muted);
 }
 .ak-social-unit {
-  margin-left: 0.3rem;
-  font-size: 0.75rem;
+  margin-left: -0.5rem;
+  font-size: 0.875rem;
   color: var(--ak-about-muted);
 }
 .ak-social-src {
