@@ -3622,6 +3622,7 @@ body.ak-about-page article {
 .ak-timeline li {
   position: relative;
   display: flex;
+  align-items: center;
   gap: 0.75rem;
   padding-bottom: 0.75rem;
   list-style: none;
@@ -3633,7 +3634,7 @@ body.ak-about-page article {
   width: 0.75rem;
   min-width: 0.75rem;
   height: 0.75rem;
-  margin: 0.5rem 0 0;
+  margin: 0;
   box-sizing: border-box;
   border: 2px solid var(--ak-about-muted);
   border-radius: 50%;
@@ -3658,16 +3659,18 @@ body.ak-about-page article {
   display: flex;
   gap: 0.5rem;
   min-width: 0;
+  align-items: baseline;
 }
 .ak-tl-body samp {
   flex: 0 0 auto;
   width: fit-content;
   min-width: 5.125rem;
-  padding: 0.25rem 0;
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace !important;
-  font-size: 0.8125rem;
-  color: var(--ak-about-muted);
+  padding: 0;
+  text-align: left;
+  font-family: 'Sarasa Mono SC', '等距更纱黑体 SC', 'JetBrains Mono', monospace !important;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--ak-about-text);
 }
 .ak-tl-body span {
   font-size: 0.9375rem;
