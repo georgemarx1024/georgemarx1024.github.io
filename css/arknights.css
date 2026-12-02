@@ -3797,6 +3797,11 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
   color: var(--ak-about-accent);
   background-color: transparent;
 }
+.ak-toc-link:active,
+.ak-toc-link:active:hover {
+  color: var(--theme-unimportant);
+  background-color: transparent;
+}
 .ak-toc-item.is-active .ak-toc-link {
   color: var(--ak-about-accent);
   font-weight: 500;
