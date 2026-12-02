@@ -3807,7 +3807,7 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
   box-sizing: border-box;
   margin-left: 0.5rem;
   padding: 0.25rem 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 0;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--theme-unimportant);
@@ -3830,6 +3830,15 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
 .ak-toc-item.is-active .ak-toc-link:hover {
   color: var(--ak-about-accent);
   background: var(--theme-bg-soft);
+}
+.ak-toc-item.is-active.is-round-top .ak-toc-link {
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+.ak-toc-item.is-active.is-round-bottom .ak-toc-link {
+  border-radius: 0 0 0.5rem 0.5rem;
+}
+.ak-toc-item.is-active.is-round-top.is-round-bottom .ak-toc-link {
+  border-radius: 0.5rem;
 }
 @media (max-width: 1024px) {
   .ak-about {
