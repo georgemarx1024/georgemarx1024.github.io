@@ -3209,6 +3209,14 @@ body.ak-about-page article {
   padding: 0 1.5rem 4rem;
   box-sizing: border-box;
 }
+.ak-about-shell.ak-enter {
+  animation: ak-fade-in-up 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-about-shell.ak-enter {
+    animation-duration: 0.1s;
+  }
+}
 body.ak-about-page .ak-about-shell > .ak-home-footer {
   margin-left: -1.5rem;
   margin-right: -1.5rem;
@@ -3876,6 +3884,46 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
   .ak-tl-body samp {
     text-align: left;
     min-width: 0;
+  }
+}
+@-moz-keyframes ak-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@-webkit-keyframes ak-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@-o-keyframes ak-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ak-fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 .recent-post .recent-info {
