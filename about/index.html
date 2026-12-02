@@ -21,7 +21,7 @@
 <meta property="article:published_time" content="2026-11-27T03:17:20.618Z">
 <meta property="article:modified_time" content="2026-11-27T03:17:20.512Z">
 <meta property="article:author" content="君莫笑c47">
-<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/about/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx5jtrpa"><style>@font-face {
+<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/about/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx5tzn9a"><style>@font-face {
   font-family: Bender;
   src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
 }
@@ -456,20 +456,36 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
   var scroller = document.querySelector('main');
   var titleLink = document.querySelector('.ak-toc-title-link');
   function highlight() {
-    var nearTop = (scroller ? scroller.scrollTop : window.scrollY) <= 40;
+    var scrollTop = scroller ? scroller.scrollTop : window.scrollY;
+    var vh = scroller ? scroller.clientHeight : window.innerHeight;
+    var base = scroller ? scroller.getBoundingClientRect().top : 0;
+    var contentBottom = scroller ? scroller.scrollHeight : document.body.scrollHeight;
+    var nearTop = scrollTop <= 40;
     if (titleLink) titleLink.classList.toggle('is-top', nearTop);
-    var probe = (scroller ? scroller.getBoundingClientRect().top : 0) + 190;
-    var last = 0;
-    secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= probe) last = i; });
+    var tops = secs.map(function (sec) {
+      if (!sec) return null;
+      return sec.getBoundingClientRect().top - base + scrollTop;
+    });
+    var viewportBottom = scrollTop + vh;
     links.forEach(function (a, i) {
       var item = a.parentElement;
       if (!item) return;
-      item.classList.toggle('is-active', i === last);
-      item.classList.toggle('is-read', i < last);
+      var top = tops[i];
+      if (top == null) return;
+      var nextTop = i + 1 < tops.length && tops[i + 1] != null ? tops[i + 1] : contentBottom;
+      var range = Math.max(nextTop - top, 1);
+      var progress = (viewportBottom - top) / range;
+      progress = Math.max(0, Math.min(1, progress));
+      var inView = top < viewportBottom && nextTop > scrollTop;
+      var bar = item.querySelector('.ak-toc-bar');
+      item.classList.toggle('is-active', inView);
+      item.classList.toggle('is-read', !inView && progress === 1);
+      if (bar) bar.style.height = (progress * 90) + '%';
     });
   }
   (scroller || window).addEventListener('scroll', highlight, { passive: true });
   window.addEventListener('resize', highlight);
+  setInterval(highlight, 100);
   highlight();
   if (titleLink) {
     titleLink.addEventListener('click', function (ev) {

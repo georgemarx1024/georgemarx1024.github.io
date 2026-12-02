@@ -3774,10 +3774,10 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
   left: 0;
   top: 5%;
   width: 2px;
-  height: 90%;
+  height: 0;
   border-radius: 4px;
   background: var(--theme-border-soft);
-  transition: background-color 0.3s;
+  transition: background-color 0.3s, height 0.15s linear;
 }
 .ak-toc-item.is-read .ak-toc-bar {
   background: var(--ak-about-read-bar);
