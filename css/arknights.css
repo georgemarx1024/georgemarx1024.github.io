@@ -3884,6 +3884,7 @@ a:hover:active,
 :is(strong,
 em) > a:active {
   background-color: transparent;
+  color: inherit;
 }
 .ak-nav-item,
 header .navItemTitle,

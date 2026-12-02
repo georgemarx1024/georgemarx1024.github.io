@@ -21,7 +21,7 @@
 <meta property="article:published_time" content="2026-11-27T03:17:20.618Z">
 <meta property="article:modified_time" content="2026-11-27T03:17:20.512Z">
 <meta property="article:author" content="君莫笑c47">
-<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/about/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx5ieix7"><style>@font-face {
+<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/about/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx5inbn8"><style>@font-face {
   font-family: Bender;
   src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
 }
@@ -454,7 +454,10 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
   if (!links.length) return;
   var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
   var scroller = document.querySelector('main');
+  var titleLink = document.querySelector('.ak-toc-title-link');
   function highlight() {
+    var nearTop = (scroller ? scroller.scrollTop : window.scrollY) <= 40;
+    if (titleLink) titleLink.classList.toggle('is-top', nearTop);
     var probe = (scroller ? scroller.getBoundingClientRect().top : 0) + 190;
     var last = 0;
     secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= probe) last = i; });
@@ -468,7 +471,6 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
   (scroller || window).addEventListener('scroll', highlight, { passive: true });
   window.addEventListener('resize', highlight);
   highlight();
-  var titleLink = document.querySelector('.ak-toc-title-link');
   if (titleLink) {
     titleLink.addEventListener('click', function (ev) {
       ev.preventDefault();
