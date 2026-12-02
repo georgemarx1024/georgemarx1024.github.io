@@ -3737,10 +3737,21 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
 .ak-toc-title {
   margin: 0;
   padding: 0;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1.5;
   color: var(--theme-text);
+}
+.ak-toc-title-link {
+  color: inherit;
+  background: transparent;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.ak-toc-title-link:hover,
+.ak-toc-title-link.is-top {
+  color: var(--ak-about-accent);
+  background: transparent;
 }
 .ak-toc-list {
   margin: 1rem 0 0;
@@ -3783,7 +3794,7 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
   transition: color 0.2s, background-color 0.2s, font-weight 0.2s;
 }
 .ak-toc-link:hover {
-  color: var(--theme-text);
+  color: var(--ak-about-accent);
   background-color: transparent;
 }
 .ak-toc-item.is-active .ak-toc-link {
@@ -3882,6 +3893,13 @@ header .navItemTitle,
 .ak-home-post {
   user-select: none;
   -webkit-user-select: none;
+}
+::selection {
+  background: var(--ak-about-accent);
+  color: #fff;
+}
+:root[theme-mode=light] ::selection {
+  color: #fff;
 }
 html,
 body,
