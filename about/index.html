@@ -506,6 +506,22 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
       titleLink.classList.add('is-top');
     });
   }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var sec = document.querySelector(a.getAttribute('href'));
+      if (!sec) return;
+      var dest = 0;
+      if (scroller) {
+        dest = sec.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16;
+        scroller.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' });
+      } else {
+        dest = sec.getBoundingClientRect().top + window.scrollY - 16;
+        window.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' });
+      }
+      if (history && history.pushState) history.pushState(null, '', a.getAttribute('href'));
+    });
+  });
 })();</script><script>(function () {
   var src = {
     github: 'https://api.swo.moe/stats/github/georgemarx1024',
