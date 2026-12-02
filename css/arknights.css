@@ -3241,10 +3241,27 @@ body.ak-about-page .ak-about-shell > .ak-home-footer {
   width: 1em;
   height: 1em;
 }
+.ak-about-back-link svg line {
+  transform: translateX(12px) scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+.ak-about-back-link svg polyline {
+  transform: translateX(4px);
+  transition: transform 0.3s ease-in-out;
+}
 .ak-about-back-link:hover {
   color: var(--ak-about-accent);
   border-color: rgba(25,209,255,0.45);
   background-color: transparent;
+}
+.ak-about-back-link:hover span {
+  color: var(--ak-about-accent);
+}
+.ak-about-back-link:hover svg line {
+  transform: translateX(0) scaleX(1);
+}
+.ak-about-back-link:hover svg polyline {
+  transform: translateX(0);
 }
 .ak-about {
   display: grid;
