@@ -4149,31 +4149,49 @@ figure.highlight table * {
   height: 2.25rem;
   width: auto;
   display: block;
+  color: #c4c2c2;
+  transition: color 0.25s;
+}
+.ak-header .ak-actions .ak-bgm-icon:hover {
+  color: #18d1ff;
 }
 .ak-header .ak-actions .ak-bgm-icon.ak-bgm-unmuted {
   display: none;
 }
-.ak-header .ak-actions #ak-bgm.ak-on {
+.ak-header .ak-actions #ak-bgm:hover {
+  color: #c4c2c2;
+}
+.ak-header .ak-actions #ak-bgm.ak-on .ak-bgm-icon {
   color: #18d1ff;
 }
 .ak-header .ak-actions .ak-bgm-caret {
   position: absolute;
-  right: -5px;
-  bottom: -5px;
-  width: 16px;
-  height: 16px;
+  right: -8px;
+  bottom: -8px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  color: #c4c2c2;
+  transition: color 0.25s;
 }
-.ak-header .ak-actions .ak-bgm-caret::after {
-  content: '';
-  position: absolute;
-  right: 4px;
-  bottom: 4px;
-  width: 0;
-  height: 0;
-  border-left: 4px solid transparent;
-  border-right: 4px solid transparent;
-  border-top: 5px solid currentColor;
+.ak-header .ak-actions .ak-bgm-caret:hover {
+  color: #18d1ff;
+}
+.ak-header .ak-actions .ak-bgm-caret .ak-bgm-arrow {
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.25s, transform 0.3s;
+}
+.ak-header .ak-actions .ak-bgm-caret:hover .ak-bgm-arrow {
+  opacity: 1;
+}
+.ak-header .ak-actions .ak-bgm-caret.open .ak-bgm-arrow {
+  opacity: 1;
+  transform: rotate(180deg);
 }
 .ak-header .ak-actions .ak-bgm-menu {
   position: absolute;
@@ -4194,7 +4212,8 @@ figure.highlight table * {
   display: block;
 }
 .ak-header .ak-actions .ak-bgm-menu .ak-bgm-item {
-  padding: 0.5rem 1rem;
+  position: relative;
+  padding: 0.5rem 1rem 0.5rem 1.7rem;
   font-size: 0.85rem;
   line-height: 1.4;
   color: var(--theme-text-rev);
@@ -4205,6 +4224,17 @@ figure.highlight table * {
 .ak-header .ak-actions .ak-bgm-menu .ak-bgm-item:hover {
   color: #18d1ff;
   background: rgba(24,209,255,0.12);
+}
+.ak-header .ak-actions .ak-bgm-menu .ak-bgm-item.playing::before {
+  content: '';
+  position: absolute;
+  left: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #2ecc71;
 }
 .ak-header .ak-actions #ak-mode-icon {
   width: 1rem;
