@@ -4131,20 +4131,80 @@ figure.highlight table * {
 .ak-header .ak-actions .ak-btn.ak-ok {
   color: #18d1ff;
 }
-.ak-header .ak-actions #ak-bgm svg {
-  transition: transform 0.3s;
-  transform: scaleY(0.5);
+.ak-header .ak-actions .ak-bgm-wrap {
+  flex: 1 1;
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.ak-header .ak-actions #ak-bgm svg path {
-  fill: #fff;
-  transition: fill 0.3s;
+.ak-header .ak-actions .ak-bgm-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
-.ak-header .ak-actions #ak-bgm:hover svg path,
-.ak-header .ak-actions #ak-bgm.ak-on svg path {
-  fill: #18d1ff;
+.ak-header .ak-actions .ak-bgm-icon {
+  height: 2.25rem;
+  width: auto;
+  display: block;
 }
-.ak-header .ak-actions #ak-bgm.ak-on svg {
-  transform: scaleY(1);
+.ak-header .ak-actions .ak-bgm-icon.ak-bgm-unmuted {
+  display: none;
+}
+.ak-header .ak-actions #ak-bgm.ak-on {
+  color: #18d1ff;
+}
+.ak-header .ak-actions .ak-bgm-caret {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.ak-header .ak-actions .ak-bgm-caret::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid currentColor;
+}
+.ak-header .ak-actions .ak-bgm-menu {
+  position: absolute;
+  top: calc(50% + 1.5rem);
+  right: 0;
+  z-index: 400;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+  background: var(--theme-bg-light);
+  border: 1px solid rgba(127,127,127,0.35);
+  border-radius: 0.45rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  display: none;
+}
+.ak-header .ak-actions .ak-bgm-menu.open {
+  display: block;
+}
+.ak-header .ak-actions .ak-bgm-menu .ak-bgm-item {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--theme-text-rev);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s, background-color 0.25s;
+}
+.ak-header .ak-actions .ak-bgm-menu .ak-bgm-item:hover {
+  color: #18d1ff;
+  background: rgba(24,209,255,0.12);
 }
 .ak-header .ak-actions #ak-mode-icon {
   width: 1rem;
