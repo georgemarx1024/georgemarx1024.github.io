@@ -1,0 +1,116 @@
+// 关于页的异步小组件：社交数字刷新 + 浏览量统计（umami）
+// 和 about-toc.js 一样必须走全局脚本：主题 pjax 的 executeScripts 被注释掉了，
+// 写在 main > article 里的内联脚本在 pjax 切换后根本不会执行，
+// 于是「浏览/评论」数字和「关于博客」里的浏览量方块会一直停在 —。
+;(function () {
+  var SUBSTATS = {
+    github: 'https://api.swo.moe/stats/github/georgemarx1024',
+    telegram: 'https://api.swo.moe/stats/telegram/mohistman',
+    steam: 'https://api.swo.moe/stats/steamgames/76561198262406164',
+  }
+  var UMAMI_BASE = 'https://umami-sigma-rosy.vercel.app'
+  var UMAMI_SHARE = 'georgemarxblog'
+
+  function pickCount(obj) {
+    if (!obj || obj.failed === true) return null
+    var d = obj.data || obj
+    var n = d.count
+    if (n == null) n = d.member
+    if (n == null) n = d.members
+    if (n == null) n = d.subscribers
+    if (n == null) n = d.followers
+    return typeof n === 'number' ? n : null
+  }
+
+  // ——— 社交数字：构建时已烘焙，这里只做「页面打开后刷新」———
+  function refreshSocial() {
+    Object.keys(SUBSTATS).forEach(function (key) {
+      var row = document.querySelector('.ak-social-row[data-substats="' + key + '"]')
+      if (!row || row.dataset.akStatDone === '1') return
+      var el = row.querySelector('.ak-social-count')
+      if (!el) return
+      row.dataset.akStatDone = '1'
+      fetch(SUBSTATS[key])
+        .then(function (r) { return r.json() })
+        .then(function (json) {
+          var n = pickCount(json)
+          if (n === null) return
+          el.textContent = n.toLocaleString('zh-CN')
+        })
+        .catch(function () {})
+    })
+  }
+
+  // ——— 浏览量：标题下的「浏览」数字 + 「关于博客」里的今日/昨日/上月/去年 方块 ———
+  function loadViews() {
+    var box = document.querySelector('.ak-views-box')
+    var pvEl = document.getElementById('ak-about-pv')
+    var target = box || pvEl
+    if (!target || target.dataset.akViewsDone === '1') return
+    target.dataset.akViewsDone = '1'
+
+    var now = new Date()
+    var Y = now.getUTCFullYear()
+    var M = now.getUTCMonth()
+    var D = now.getUTCDate()
+    var ranges = {
+      today: [Date.UTC(Y, M, D), Date.now()],
+      yesterday: [Date.UTC(Y, M, D - 1), Date.UTC(Y, M, D)],
+      month: [Date.UTC(Y, M - 1, 1), Date.UTC(Y, M, 1)],
+      year: [Date.UTC(Y - 1, 0, 1), Date.UTC(Y, 0, 1)],
+    }
+
+    function fill(key, s) {
+      if (!box) return
+      var el = box.querySelector('.v[data-view="' + key + '"]')
+      if (!el || !s || !s.pageviews) return
+      var visits = s.pageviews.value || 0
+      var users = s.visitors ? s.visitors.value || 0 : null
+      var text = visits + ' 次访问'
+      if ((key === 'today' || key === 'yesterday') && users !== null) {
+        text = users + ' 名用户，' + text
+      }
+      el.textContent = text
+    }
+
+    function stats(wid, tok, startAt, endAt, cb) {
+      fetch(UMAMI_BASE + '/api/websites/' + wid + '/stats?startAt=' + startAt + '&endAt=' + endAt + '&url=' + encodeURIComponent('/about/'), {
+        headers: { 'x-umami-share-token': tok },
+      })
+        .then(function (r) { return r.json() })
+        .then(cb)
+        .catch(function () {})
+    }
+
+    fetch(UMAMI_BASE + '/api/share/' + UMAMI_SHARE)
+      .then(function (r) { return r.json() })
+      .then(function (info) {
+        var wid = info && info.websiteId
+        var tok = info && info.token
+        if (!wid || !tok) return
+        if (pvEl) {
+          stats(wid, tok, 0, Date.now(), function (s) {
+            if (s && s.pageviews) pvEl.textContent = String(s.pageviews.value || 0)
+          })
+        }
+        Object.keys(ranges).forEach(function (key) {
+          var rg = ranges[key]
+          stats(wid, tok, rg[0], rg[1], function (s) { fill(key, s) })
+        })
+      })
+      .catch(function () {})
+  }
+
+  function init() {
+    refreshSocial()
+    loadViews()
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init)
+  } else {
+    init()
+  }
+  document.addEventListener('pjax:complete', init)
+  document.addEventListener('pjax:success', init)
+})()
