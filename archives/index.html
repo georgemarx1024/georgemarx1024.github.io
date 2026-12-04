@@ -19,7 +19,7 @@
 <meta property="og:description" content="生命自会找到出路">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:author" content="君莫笑c47">
-<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/archives/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx6zvk3k"><style>@font-face {
+<meta name="twitter:card" content="summary"><link rel="canonical" href="https://georgemarx1024.github.io/archives/"><link rel="icon" type="image/png" href="/img/babel.png"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Bender.ttf"><link rel="preload" as="font" crossorigin="anonymous" href="/font/BenderLight.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/JetBrainsMono-Regular.woff2"><link rel="preload" as="font" crossorigin="anonymous" href="/font/Oswald-Medium.woff2"><link rel="stylesheet" href="/css/arknights.css?v=mx8b80ng"><style>@font-face {
   font-family: Bender;
   src: local('Bender'), url("/font/Bender.ttf"), url("/font/Bender.otf");
 }
@@ -74,16 +74,7 @@ lightGallery(document.getElementById('post-bg'), {
   plugins: [lgZoom,lgThumbnail],
   selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
  cacheBust: false,
- selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
- switches: {'article': Pjax.switches.sideBySide},
- switchesOptions: {
-   'article': {
-     classNames: {
-       remove: "pjax-out",
-       add: "pjax-in"
-     }
-   }
- }
+ selectors: ['head > title','main > article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
 });
 document.addEventListener("pjax:complete", reset);reset()})</script><script class="pjax-js">reset= () => {document.querySelector('.lg-container')?.remove()
 const postBg = document.querySelector('#post-bg');
@@ -91,16 +82,7 @@ if (postBg) lightGallery(postBg, {
   plugins: [lgZoom,lgThumbnail],
   selector: '.item-img'})}</script><script>window.addEventListener("load",() => {pjax = new Pjax({
  cacheBust: false,
- selectors: ['title','article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
- switches: {'article': Pjax.switches.sideBySide},
- switchesOptions: {
-   'article': {
-     classNames: {
-       remove: "pjax-out",
-       add: "pjax-in"
-     }
-   }
- }
+ selectors: ['head > title','main > article','#aside-block','.pjax-js','data-pjax','.vercount','meta[name=page-config]'],
 });
 document.addEventListener("pjax:complete", reset);reset()})</script><script>(function () {
   var BASE = 'https://umami-sigma-rosy.vercel.app';
@@ -297,14 +279,14 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
   // 最终兜底：无论如何不让遮罩超过 12 秒
   setTimeout(finish, 12000);
 })();
-</script><noscript><style>.ak-loading { display: none !important; }</style></noscript><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="数据检索" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">INDEX 首页</span></a></li><li class="navItem"><a class="navBlock" href="/blog"><span class="navItemTitle">BLOG 博客</span></a></li><li class="navItem"><a class="navBlock" href="/projects"><span class="navItemTitle">PROJECTS 项目</span></a></li><li class="navItem"><a class="navBlock" href="/literature"><span class="navItemTitle">LITERATURE 文学作品</span></a></li><li class="navItem"><a class="navBlock" href="/links"><span class="navItemTitle">LINKS 友链</span></a></li><li class="navItem"><a class="navBlock" href="/about"><span class="navItemTitle">ABOUT 关于</span></a></li></ol></nav></header><div class="ak-header"><a class="ak-logo" href="/"><img src="/img/title_logo.png" alt="巴别塔里的文字花圃"></a><div class="ak-nav"><a class="ak-nav-item" href="/" data-path="/"><span class="ak-nav-en">INDEX</span><span class="ak-nav-cn">首页</span></a><a class="ak-nav-item" href="/blog" data-path="/blog"><span class="ak-nav-en">BLOG</span><span class="ak-nav-cn">博客</span></a><a class="ak-nav-item" href="/projects" data-path="/projects"><span class="ak-nav-en">PROJECTS</span><span class="ak-nav-cn">项目</span></a><a class="ak-nav-item" href="/literature" data-path="/literature"><span class="ak-nav-en">LITERATURE</span><span class="ak-nav-cn">文学作品</span></a><a class="ak-nav-item" href="/links" data-path="/links"><span class="ak-nav-en">LINKS</span><span class="ak-nav-cn">友链</span></a><a class="ak-nav-item" href="/about" data-path="/about"><span class="ak-nav-en">ABOUT</span><span class="ak-nav-cn">关于</span></a></div><div class="ak-actions"><button class="ak-btn" id="ak-search" type="button" title="搜索"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.486-4.494M19 10.5a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0Z"></path></svg></button><button class="ak-btn" id="ak-share" type="button" title="复制本站链接"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 35"><path fill="currentColor" fill-rule="evenodd" d="M19.281 10.017L6.058 22.967.48 17.506l5.578-5.461 2.789 2.73 7.648-7.485-1.397-1.367L20.677.461l5.58 5.462-5.58 5.461-1.396-1.367zm-4.863 10.217l4.863 4.761 1.396-1.367 5.58 5.461-5.58 5.462-5.579-5.462 1.397-1.366-4.863-4.761 2.786-2.728z"></path></svg></button><div class="ak-bgm-wrap"><button class="ak-btn" id="ak-bgm" type="button" title="背景音乐" aria-haspopup="true"><span class="ak-bgm-icon-wrap"><svg class="ak-bgm-icon ak-bgm-muted" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><g fill="none"><path fill="currentColor" d="M18.93 6.36c.85-.32 1.28-.48 1.46-.84c.18-.37.03-.8-.26-1.67l-.07-.2c-.3-.93-.45-1.39-.84-1.57s-.83-.02-1.74.31L9.83 5.2c-.66.24-1 .36-1.18.63s-.16.63-.13 1.33v.26c.06 1.25.09 1.87.51 2.16c.43.28 1.01.06 2.19-.37zM8.46 19.07a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0m12.02-1.79a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0" opacity=".2"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 19.07a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0m9.29-4.52c1.5 0 2.73 1.23 2.73 2.73m-4.98-1.55q-.46.68-.48 1.55a2.73 2.73 0 0 0 4.28 2.25"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.48 17.4V6.89c0-2.57 0-3.86-.85-4.45c-.84-.6-2.05-.18-4.47.67l-2.68.94c-1.81.63-2.78.97-3.35 1.64m-.67 13.2V8.47m3.83.33l7.83-2.92M8.46 10.17l1.06-.4M2.74 2.74l18.52 18.52"></path></g></svg><svg class="ak-bgm-icon ak-bgm-unmuted" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><g fill="none"><path fill="currentColor" d="M18.93 6.36c.85-.32 1.28-.48 1.46-.84c.18-.37.03-.8-.26-1.67l-.07-.2c-.3-.93-.45-1.39-.84-1.57s-.83-.02-1.74.31L9.83 5.2c-.66.24-1 .36-1.18.63s-.16.63-.13 1.33v.26c.06 1.25.09 1.87.51 2.16c.43.28 1.01.06 2.19-.37zM8.46 19.07a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0m12.02-1.79a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0" opacity=".2"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 19.07a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0m12.02-1.79a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 18.89V9.7c0-2.06 0-3.09.55-3.87c.56-.77 1.53-1.11 3.47-1.8l2.68-.93c2.42-.85 3.63-1.27 4.47-.67c.85.6.85 1.88.85 4.45v10.5M8.46 10.17l11.66-4.3"></path></g></svg><span class="ak-bgm-caret" aria-hidden="true"><svg class="ak-bgm-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="5 12 12 19 19 12"></polyline></svg></span></span></button><ul class="ak-bgm-menu"><li class="ak-bgm-item" data-i="0">生命流（明日方舟 OST1）</li><li class="ak-bgm-item" data-i="1">Ad astra（孤星 OST）</li><li class="ak-bgm-item" data-i="2">Endfield Theme Audio</li></ul></div><button class="ak-btn" id="color-mode" type="button" title="明暗切换"><span id="ak-mode-icon" aria-hidden="true"></span></button></div></div><div class="ak-search-popup" tabindex="-1"><div class="ak-search-box"><input id="ak-search-input" type="text" placeholder="搜索文章…" autocomplete="off"><ul id="ak-search-results"></ul></div></div><script>(function () {
+</script><noscript><style>.ak-loading { display: none !important; }</style></noscript><div class="loading" style="opacity: 0;"><div class="loadingBar left"></div><div class="loadingBar right"></div></div><main><header class="closed"><div class="navBtn"><i class="navBtnIcon"><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span><span class="navBtnIconBar"></span></i></div><nav><div class="navItem" id="search-header"><span class="navItemTitle"><input autocomplete="off" autocorrect="off" autocapitalize="none" placeholder="数据检索" spellcheck="false" maxlength="50" type="text" id="search-input"></span></div><div class="navItem" id="search-holder"></div><div class="search-popup" tabindex="0"><div id="search-result"></div></div><ol class="navContent"><li class="navItem"><a class="navBlock" href="/"><span class="navItemTitle">INDEX 首页</span></a></li><li class="navItem"><a class="navBlock" href="/blog"><span class="navItemTitle">BLOG 博客</span></a></li><li class="navItem"><a class="navBlock" href="/projects"><span class="navItemTitle">PROJECTS 项目</span></a></li><li class="navItem"><a class="navBlock" href="/literature"><span class="navItemTitle">LITERATURE 文学作品</span></a></li><li class="navItem"><a class="navBlock" href="/links"><span class="navItemTitle">LINKS 友链</span></a></li><li class="navItem"><a class="navBlock" href="/about"><span class="navItemTitle">ABOUT 关于</span></a></li></ol></nav></header><div class="ak-header"><a class="ak-logo" href="/"><img src="/img/title_logo.png" alt="巴别塔里的文字花圃"></a><div class="ak-nav"><a class="ak-nav-item" href="/" data-path="/"><span class="ak-nav-en">INDEX</span><span class="ak-nav-cn">首页</span></a><a class="ak-nav-item" href="/blog" data-path="/blog"><span class="ak-nav-en">BLOG</span><span class="ak-nav-cn">博客</span></a><a class="ak-nav-item" href="/projects" data-path="/projects"><span class="ak-nav-en">PROJECTS</span><span class="ak-nav-cn">项目</span></a><a class="ak-nav-item" href="/literature" data-path="/literature"><span class="ak-nav-en">LITERATURE</span><span class="ak-nav-cn">文学作品</span></a><a class="ak-nav-item" href="/links" data-path="/links"><span class="ak-nav-en">LINKS</span><span class="ak-nav-cn">友链</span></a><a class="ak-nav-item" href="/about" data-path="/about"><span class="ak-nav-en">ABOUT</span><span class="ak-nav-cn">关于</span></a></div><div class="ak-actions"><button class="ak-btn" id="ak-search" type="button" title="搜索"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" d="m21 21l-4.486-4.494M19 10.5a8.5 8.5 0 1 1-17 0a8.5 8.5 0 0 1 17 0Z"></path></svg></button><button class="ak-btn" id="ak-share" type="button" title="复制本站链接"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 35"><path fill="currentColor" fill-rule="evenodd" d="M19.281 10.017L6.058 22.967.48 17.506l5.578-5.461 2.789 2.73 7.648-7.485-1.397-1.367L20.677.461l5.58 5.462-5.58 5.461-1.396-1.367zm-4.863 10.217l4.863 4.761 1.396-1.367 5.58 5.461-5.58 5.462-5.579-5.462 1.397-1.366-4.863-4.761 2.786-2.728z"></path></svg></button><div class="ak-bgm-wrap"><button class="ak-btn" id="ak-bgm" type="button" title="背景音乐" aria-haspopup="true"><span class="ak-bgm-icon-wrap"><svg class="ak-bgm-icon ak-bgm-muted" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><g fill="none"><path fill="currentColor" d="M18.93 6.36c.85-.32 1.28-.48 1.46-.84c.18-.37.03-.8-.26-1.67l-.07-.2c-.3-.93-.45-1.39-.84-1.57s-.83-.02-1.74.31L9.83 5.2c-.66.24-1 .36-1.18.63s-.16.63-.13 1.33v.26c.06 1.25.09 1.87.51 2.16c.43.28 1.01.06 2.19-.37zM8.46 19.07a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0m12.02-1.79a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0" opacity=".2"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 19.07a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0m9.29-4.52c1.5 0 2.73 1.23 2.73 2.73m-4.98-1.55q-.46.68-.48 1.55a2.73 2.73 0 0 0 4.28 2.25"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.48 17.4V6.89c0-2.57 0-3.86-.85-4.45c-.84-.6-2.05-.18-4.47.67l-2.68.94c-1.81.63-2.78.97-3.35 1.64m-.67 13.2V8.47m3.83.33l7.83-2.92M8.46 10.17l1.06-.4M2.74 2.74l18.52 18.52"></path></g></svg><svg class="ak-bgm-icon ak-bgm-unmuted" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24"><path d="M0 0h24v24H0z" fill="none"></path><g fill="none"><path fill="currentColor" d="M18.93 6.36c.85-.32 1.28-.48 1.46-.84c.18-.37.03-.8-.26-1.67l-.07-.2c-.3-.93-.45-1.39-.84-1.57s-.83-.02-1.74.31L9.83 5.2c-.66.24-1 .36-1.18.63s-.16.63-.13 1.33v.26c.06 1.25.09 1.87.51 2.16c.43.28 1.01.06 2.19-.37zM8.46 19.07a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0m12.02-1.79a2.73 2.73 0 1 1-5.46 0a2.73 2.73 0 0 1 5.46 0" opacity=".2"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 19.07a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0m12.02-1.79a2.73 2.73 0 1 0-5.46 0a2.73 2.73 0 0 0 5.46 0"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.46 18.89V9.7c0-2.06 0-3.09.55-3.87c.56-.77 1.53-1.11 3.47-1.8l2.68-.93c2.42-.85 3.63-1.27 4.47-.67c.85.6.85 1.88.85 4.45v10.5M8.46 10.17l11.66-4.3"></path></g></svg><span class="ak-bgm-caret" aria-hidden="true"><svg class="ak-bgm-arrow" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="5 12 12 19 19 12"></polyline></svg></span></span></button><ul class="ak-bgm-menu"><li class="ak-bgm-item" data-i="0">生命流（明日方舟 OST1）</li><li class="ak-bgm-item" data-i="1">Ad astra（孤星 OST）</li><li class="ak-bgm-item" data-i="2">Rising Horizon（Eve of Departure OST）</li></ul></div><button class="ak-btn" id="color-mode" type="button" title="明暗切换"><span id="ak-mode-icon" aria-hidden="true"></span></button></div></div><div class="ak-search-popup" tabindex="-1"><div class="ak-search-box"><input id="ak-search-input" type="text" placeholder="搜索文章…" autocomplete="off"><ul id="ak-search-results"></ul></div></div><script>(function () {
   function rootPath() { return (window.config && window.config.root) ? window.config.root : '/'; }
 
   // —— 背景音乐：三首下拉，默认静音，单曲循环 ——
   var bgmTracks = [
     { name: '生命流（明日方舟 OST1）', src: '/audio/' + encodeURIComponent('生命流（明日方舟 OST1）.mp3') },
     { name: 'Ad astra（孤星 OST）', src: '/audio/' + encodeURIComponent('Ad astra（孤星 OST）.mp3') },
-    { name: 'Endfield Theme Audio', src: '/audio/' + encodeURIComponent('Endfield Theme Audio.mp3') }
+    { name: 'Rising Horizon（Eve of Departure OST）', src: '/audio/' + encodeURIComponent('Rising Horizon（Eve of Departure OST）.mp3') }
   ];
   var bgmCurrent = -1;
   function bgmSync() {
@@ -319,6 +301,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
     document.querySelectorAll('.ak-bgm-item').forEach(function (li) {
       li.classList.toggle('playing', playing && parseInt(li.getAttribute('data-i'), 10) === bgmCurrent);
     });
+    bgmSaveState();
   }
   function bgmPlay(i) {
     var bgm = document.getElementById('bgm');
@@ -328,6 +311,36 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
     bgm.loop = true;
     bgm.play().then(bgmSync).catch(function () {});
   }
+  function bgmSaveState() {
+    var bgm = document.getElementById('bgm');
+    if (!bgm) return;
+    try {
+      sessionStorage.setItem('bgm-state', JSON.stringify({
+        index: bgmCurrent,
+        playing: !bgm.paused && !bgm.ended,
+        time: bgm.currentTime || 0
+      }));
+    } catch (e) {}
+  }
+  function bgmRestore() {
+    var bgm = document.getElementById('bgm');
+    if (!bgm || bgm.src) return;
+    var st = null;
+    try { st = JSON.parse(sessionStorage.getItem('bgm-state') || 'null'); } catch (e) {}
+    if (!st || st.index == null || !bgmTracks[st.index]) return;
+    bgmCurrent = st.index;
+    bgm.src = bgmTracks[st.index].src;
+    bgm.loop = true;
+    if (st.time) { try { bgm.currentTime = st.time; } catch (e) {} }
+    if (st.playing) {
+      bgm.play().then(bgmSync).catch(function () { bgmSync(); });
+    } else {
+      bgmSync();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', bgmRestore);
+  window.addEventListener('pagehide', bgmSaveState);
+  window.addEventListener('beforeunload', bgmSaveState);
   function bindBgm() {
     var bgmBtn = document.getElementById('ak-bgm');
     var bgmCaret = document.querySelector('.ak-bgm-caret');
@@ -383,6 +396,20 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
       });
     }
   }
+  // 兜底：pjax 自带点击拦截不稳定，这里自己拦截内部链接，保证无刷新切换（音乐不断）
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.which > 1 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#') return;
+    if (a.protocol !== location.protocol || a.host !== location.host) return;
+    e.preventDefault();
+    if (window.pjax) { window.pjax.loadUrl(a.href); }
+  });
+
   function init() {
     // —— 分享：复制链接 ——
     var shareBtn = document.getElementById('ak-share');
@@ -474,8 +501,9 @@ document.addEventListener("pjax:complete", reset);reset()})</script><script>(fun
       var active = p === '/' ? (path === '/' || path === '') : (path.indexOf(p) === 0);
       a.classList.toggle('ak-active', active);
     });
-    // —— 首页（landing）占满宽度并隐藏侧栏，pjax 切换后也要同步 ——
+    // —— 首页/关于页占满宽度并隐藏侧栏，pjax 切换后也要同步 ——
     document.body.classList.toggle('ak-home-page', path === '/' || path === '');
+    document.body.classList.toggle('ak-about-page', path === '/about/' || path === '/about');
   }
   init();
   document.addEventListener('pjax:complete', init);
