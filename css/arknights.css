@@ -4698,6 +4698,60 @@ html:not(.ak-entrance) .ak-loading {
     font-size: 0.68rem;
   }
 }
+#blog-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2.5rem;
+  margin-left: -182px;
+  width: calc(100% + 182px);
+}
+#blog-list {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#blog-tags {
+  flex: 0 0 13rem;
+  position: sticky;
+  top: 9.375rem;
+  max-height: calc(100vh - 13rem);
+  overflow: auto;
+  scrollbar-width: none;
+}
+#blog-tags::-webkit-scrollbar {
+  display: none;
+}
+#blog-tags #blog-tags-title {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--theme-text-light);
+}
+#blog-tags .tag-list {
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 768px) {
+  #blog-wrap {
+    margin-left: 0;
+    width: auto;
+  }
+}
+@media (max-width: 1199px) {
+  #blog-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #blog-tags {
+    position: static;
+    flex: 1 1 auto;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    margin-top: 1.5rem;
+  }
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;
