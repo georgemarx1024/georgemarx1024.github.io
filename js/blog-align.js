@@ -1,29 +1,51 @@
-/* 博客列表右边缘对齐顶栏 ABOUT 文字的右边缘 */
+/* 博客页对齐：
+ *   1) 博客列表右边缘 = 顶栏「友链（LINKS）」左边缘
+ *   2) 标签栏右边缘 = 顶栏右上角首个图标的左边缘
+ */
 (function () {
   'use strict';
 
-  function findAbout() {
+  function findLinks() {
     return (
-      document.querySelector('.ak-nav a[href="/about/"]') ||
-      document.querySelector('.ak-nav a[href="/about"]') ||
-      document.querySelector('a[href="/about/"]')
+      document.querySelector('.ak-nav a[href="/links"]') ||
+      document.querySelector('.ak-nav a[href="/links/"]')
     );
+  }
+
+  function findFirstIcon() {
+    var acts = document.querySelector('.ak-actions');
+    return acts ? acts.querySelector('.ak-btn, button') : null;
   }
 
   function align() {
     var list = document.getElementById('blog-list');
-    if (!list) return;
-    var about = findAbout();
-    if (!about) return;
-    if (window.innerWidth < 1200) {
-      list.style.marginRight = '';
-      return;
-    }
+    var tags = document.getElementById('blog-tags');
+    if (!list || !tags) return;
+    var links = findLinks();
+    var icon = findFirstIcon();
+    if (!links || !icon) return;
     list.style.marginRight = '';
-    var listRight = list.getBoundingClientRect().right;
-    var aboutRight = about.getBoundingClientRect().right;
-    var delta = Math.round(listRight - aboutRight);
-    list.style.marginRight = delta + 'px';
+    tags.style.marginRight = '';
+    if (window.innerWidth < 1200) return;
+
+    var wrapRight = tags.getBoundingClientRect().right;
+    var tagsWidth = tags.getBoundingClientRect().width;
+    var wrap = document.getElementById('blog-wrap');
+    var gap = 40;
+    if (wrap) {
+      var g = getComputedStyle(wrap).columnGap || getComputedStyle(wrap).gap;
+      if (g) gap = parseFloat(g) || gap;
+    }
+    var linksLeft = Math.round(links.getBoundingClientRect().left);
+    var iconLeft = Math.round(icon.getBoundingClientRect().left);
+
+    // 标签栏：右边缘贴到首个图标左边
+    var tagsMargin = Math.round(wrapRight - iconLeft);
+    // 列表：右边缘贴到“友链”左边（扣除标签栏宽度与间距）
+    var listMargin = Math.round(iconLeft - tagsWidth - gap - linksLeft);
+
+    tags.style.marginRight = tagsMargin + 'px';
+    list.style.marginRight = listMargin + 'px';
   }
 
   window.addEventListener('load', align);
