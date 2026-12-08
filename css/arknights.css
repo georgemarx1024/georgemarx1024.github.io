@@ -305,12 +305,12 @@ input {
     -ms-scrollbar-base-color: var(--theme-bar-color-2);
     -ms-scrollbar-track-color: var(--theme-bar-color-3);
     scrollbar-color: var(--theme-bar-color-0) var(--theme-bar-color-2);
-    scrollbar-width: thin;
-    scrollbar-gutter: stable;
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
   }
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 0;
+    height: 0;
   }
   ::-webkit-scrollbar-thumb {
     background-color: var(--theme-bar-color-2);
@@ -4699,10 +4699,21 @@ html:not(.ak-entrance) .ak-loading {
   }
 }
 body.ak-home-page article {
-  width: 100%;
+  width: 100% !important;
+  margin: 0 !important;
 }
 body.ak-home-page aside {
   display: none;
+}
+body.ak-home-page main {
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+body.ak-home-page main::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 .ak-home {
   width: 100%;
