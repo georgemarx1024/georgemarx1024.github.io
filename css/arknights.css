@@ -4730,15 +4730,27 @@ html:not(.ak-entrance) .ak-loading {
   display: none;
 }
 #blog-tags #blog-tags-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0 0 0.75rem;
   padding: 0;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--theme-text-light);
 }
+#blog-tags #blog-tags-title svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
 #blog-tags .tag-list {
   margin: 0;
   padding: 0;
+}
+[theme-mode=light] .recent-post .recent-info span,
+[theme-mode=light] .recent-post .recent-info span a {
+  color: #000;
 }
 @media (max-width: 768px) {
   #blog-wrap {
