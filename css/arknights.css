@@ -4752,6 +4752,9 @@ html:not(.ak-entrance) .ak-loading {
 [theme-mode=light] .recent-post .recent-info span a {
   color: #000;
 }
+[theme-mode=light] .recent-post .recent-info svg {
+  color: #000;
+}
 @media (max-width: 768px) {
   #blog-wrap {
     margin-left: 0;
