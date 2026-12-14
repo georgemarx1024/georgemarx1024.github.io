@@ -4814,6 +4814,21 @@ body.ak-blog-list-page .ak-blog-shell {
   background-color: #000;
   color: #fff;
 }
+@media (min-width: 769px) {
+  #post-bg {
+    margin-left: -182px;
+    width: calc(100% + 182px);
+  }
+}
+#post-info .control {
+  display: inline-block;
+  width: auto;
+  min-width: 90px;
+  white-space: nowrap;
+}
+#post-info span {
+  white-space: nowrap;
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;
