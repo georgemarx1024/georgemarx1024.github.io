@@ -48,6 +48,26 @@
     list.style.marginRight = listMargin + 'px';
   }
 
+
+  // 页面类同步：pjax 只替换 main > article，body 类不会自动更新，
+  // 这里按路径重新设置（首页 / 关于 / 博客列表），保证各页布局正确。
+  function syncPageClass() {
+    var path = location.pathname;
+    var want = '';
+    if (/^\/$/.test(path)) want = 'ak-home-page';
+    else if (/^\/about\/?$/.test(path)) want = 'ak-about-page';
+    else if (/^\/blog(\/page\/\d+)?\/?$/.test(path)) want = 'ak-blog-list-page';
+    var body = document.body;
+    if (!body) return;
+    ['ak-home-page', 'ak-about-page', 'ak-blog-list-page'].forEach(function (c) {
+      body.classList.toggle(c, want === c);
+    });
+  }
+  window.addEventListener('load', syncPageClass);
+  document.addEventListener('pjax:success', syncPageClass);
+  document.addEventListener('pjax:complete', syncPageClass);
+  if (document.readyState !== 'loading') syncPageClass();
+
   window.addEventListener('load', align);
   window.addEventListener('resize', align);
   document.addEventListener('pjax:success', align);

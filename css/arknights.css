@@ -4775,6 +4775,42 @@ html:not(.ak-entrance) .ak-loading {
     margin-top: 1.5rem;
   }
 }
+body:not(.ak-blog-list-page) .ak-blog-shell {
+  display: none;
+}
+body.ak-blog-list-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+body.ak-blog-list-page main {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  width: 100%;
+}
+body.ak-blog-list-page .ak-blog-shell {
+  flex: 0 0 auto;
+}
+[theme-mode=dark] .recent-post h1.recent-title {
+  transition: none;
+}
+[theme-mode=dark] .recent-post:hover h1.recent-title {
+  color: #000;
+  transition: none;
+}
+[theme-mode=dark] .recent-post:hover .recent-info span,
+[theme-mode=dark] .recent-post:hover .recent-info span a {
+  color: #000;
+}
+[theme-mode=dark] .recent-post:hover .recent-info svg {
+  color: #000;
+}
+[theme-mode=light] .recent-post:hover .read-more {
+  background-color: #000;
+  color: #fff;
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;
@@ -5069,13 +5105,15 @@ body.ak-home-page main::-webkit-scrollbar {
   transform: translateX(0.125rem);
 }
 .ak-home-shell,
-.ak-about-shell {
+.ak-about-shell,
+.ak-blog-shell {
   display: flex;
   flex-direction: column;
   min-height: calc(100vh - 9.375rem);
 }
 .ak-home-shell .ak-home-footer,
-.ak-about-shell .ak-home-footer {
+.ak-about-shell .ak-home-footer,
+.ak-blog-shell .ak-home-footer {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
@@ -5089,7 +5127,8 @@ body.ak-home-page main::-webkit-scrollbar {
   color: var(--theme-unimportant);
 }
 .ak-home-shell .ak-home-footer-l,
-.ak-about-shell .ak-home-footer-l {
+.ak-about-shell .ak-home-footer-l,
+.ak-blog-shell .ak-home-footer-l {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
@@ -5098,13 +5137,15 @@ body.ak-home-page main::-webkit-scrollbar {
   line-height: 1.5;
 }
 .ak-home-shell .ak-home-brand,
-.ak-about-shell .ak-home-brand {
+.ak-about-shell .ak-home-brand,
+.ak-blog-shell .ak-home-brand {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
 }
 .ak-home-shell .ak-home-cp,
-.ak-about-shell .ak-home-cp {
+.ak-about-shell .ak-home-cp,
+.ak-blog-shell .ak-home-cp {
   display: inline-flex;
   align-items: center;
   margin-right: 0;
@@ -5113,23 +5154,27 @@ body.ak-home-page main::-webkit-scrollbar {
   color: var(--theme-text);
 }
 .ak-home-shell .ak-home-cp svg,
-.ak-about-shell .ak-home-cp svg {
+.ak-about-shell .ak-home-cp svg,
+.ak-blog-shell .ak-home-cp svg {
   display: block;
 }
 .ak-home-shell .ak-home-copy,
-.ak-about-shell .ak-home-copy {
+.ak-about-shell .ak-home-copy,
+.ak-blog-shell .ak-home-copy {
   color: var(--theme-text);
   white-space: nowrap;
 }
 .ak-home-shell .ak-home-powered,
-.ak-about-shell .ak-home-powered {
+.ak-about-shell .ak-home-powered,
+.ak-blog-shell .ak-home-powered {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.3rem;
 }
 .ak-home-shell .ak-home-power,
-.ak-about-shell .ak-home-power {
+.ak-about-shell .ak-home-power,
+.ak-blog-shell .ak-home-power {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -5137,7 +5182,8 @@ body.ak-home-page main::-webkit-scrollbar {
   transition: color 0.25s;
 }
 .ak-home-shell .ak-home-power svg,
-.ak-about-shell .ak-home-power svg {
+.ak-about-shell .ak-home-power svg,
+.ak-blog-shell .ak-home-power svg {
   display: block;
   width: 1.05em;
   height: 1.05em;
@@ -5145,16 +5191,19 @@ body.ak-home-page main::-webkit-scrollbar {
   transition: opacity 0.25s;
 }
 .ak-home-shell .ak-home-power:hover,
-.ak-about-shell .ak-home-power:hover {
+.ak-about-shell .ak-home-power:hover,
+.ak-blog-shell .ak-home-power:hover {
   color: #19d1ff;
   background-color: transparent;
 }
 .ak-home-shell .ak-home-power:hover svg,
-.ak-about-shell .ak-home-power:hover svg {
+.ak-about-shell .ak-home-power:hover svg,
+.ak-blog-shell .ak-home-power:hover svg {
   opacity: 1;
 }
 .ak-home-shell .ak-home-seal,
-.ak-about-shell .ak-home-seal {
+.ak-about-shell .ak-home-seal,
+.ak-blog-shell .ak-home-seal {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -5163,7 +5212,8 @@ body.ak-home-page main::-webkit-scrollbar {
   align-self: center;
 }
 .ak-home-shell .ak-home-seal span,
-.ak-about-shell .ak-home-seal span {
+.ak-about-shell .ak-home-seal span,
+.ak-blog-shell .ak-home-seal span {
   font-family: 'XiaoZhuanSeal', 'Sarasa Gothic SC', 'Microsoft YaHei', serif !important;
   font-size: clamp(0.8rem, calc((100vw - 910px) / 20.4), 1.7rem);
   line-height: 1.3;
@@ -5172,14 +5222,16 @@ body.ak-home-page main::-webkit-scrollbar {
   color: var(--theme-text-light);
 }
 .ak-home-shell .ak-home-footer-r,
-.ak-about-shell .ak-home-footer-r {
+.ak-about-shell .ak-home-footer-r,
+.ak-blog-shell .ak-home-footer-r {
   display: inline-flex;
   align-items: center;
   justify-self: end;
   gap: 0.85rem;
 }
 .ak-home-shell .ak-home-social,
-.ak-about-shell .ak-home-social {
+.ak-about-shell .ak-home-social,
+.ak-blog-shell .ak-home-social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5189,31 +5241,37 @@ body.ak-home-page main::-webkit-scrollbar {
   transition: color 0.25s, transform 0.25s;
 }
 .ak-home-shell .ak-home-social svg,
-.ak-about-shell .ak-home-social svg {
+.ak-about-shell .ak-home-social svg,
+.ak-blog-shell .ak-home-social svg {
   display: block;
   flex: none;
   width: 1em;
   height: 1em;
 }
 .ak-home-shell .ak-home-social:hover,
-.ak-about-shell .ak-home-social:hover {
+.ak-about-shell .ak-home-social:hover,
+.ak-blog-shell .ak-home-social:hover {
   background-color: transparent;
   transform: translateY(-2px);
 }
 .ak-home-shell .ak-home-social.is-github:hover,
-.ak-about-shell .ak-home-social.is-github:hover {
+.ak-about-shell .ak-home-social.is-github:hover,
+.ak-blog-shell .ak-home-social.is-github:hover {
   color: #19d1ff;
 }
 .ak-home-shell .ak-home-social.is-telegram:hover,
-.ak-about-shell .ak-home-social.is-telegram:hover {
+.ak-about-shell .ak-home-social.is-telegram:hover,
+.ak-blog-shell .ak-home-social.is-telegram:hover {
   color: #2aabee;
 }
 .ak-home-shell .ak-home-social.is-bilibili:hover,
-.ak-about-shell .ak-home-social.is-bilibili:hover {
+.ak-about-shell .ak-home-social.is-bilibili:hover,
+.ak-blog-shell .ak-home-social.is-bilibili:hover {
   color: #fb7299;
 }
 .ak-home-shell .ak-home-social.is-coolapk:hover,
-.ak-about-shell .ak-home-social.is-coolapk:hover {
+.ak-about-shell .ak-home-social.is-coolapk:hover,
+.ak-blog-shell .ak-home-social.is-coolapk:hover {
   color: #11a862;
 }
 @media (max-width: 768px) {
@@ -5271,29 +5329,38 @@ body.ak-home-page main::-webkit-scrollbar {
 }
 @media (max-width: 768px) {
   .ak-home-shell .ak-home-footer,
-  .ak-about-shell .ak-home-footer {
+  .ak-about-shell .ak-home-footer,
+  .ak-blog-shell .ak-home-footer {
     grid-template-columns: 1fr;
     align-items: start;
     gap: 0.6rem;
     padding: 0.6rem 1rem 0.6rem;
   }
   .ak-home-shell .ak-home-footer-l,
-  .ak-about-shell .ak-home-footer-l {
+  .ak-about-shell .ak-home-footer-l,
+  .ak-blog-shell .ak-home-footer-l {
     gap: 0.35rem 0.6rem;
   }
   .ak-home-shell .ak-home-seal,
-  .ak-about-shell .ak-home-seal {
+  .ak-about-shell .ak-home-seal,
+  .ak-blog-shell .ak-home-seal {
     justify-content: flex-start;
     order: 3;
     gap: 0.25rem 0.5rem;
   }
   .ak-home-shell .ak-home-seal span,
-  .ak-about-shell .ak-home-seal span {
+  .ak-about-shell .ak-home-seal span,
+  .ak-blog-shell .ak-home-seal span {
     font-size: 1.3rem;
   }
   .ak-home-shell .ak-home-footer-r,
-  .ak-about-shell .ak-home-footer-r {
+  .ak-about-shell .ak-home-footer-r,
+  .ak-blog-shell .ak-home-footer-r {
     justify-self: start;
     order: 2;
   }
+}
+.ak-blog-shell {
+  min-height: 0;
+  width: 100%;
 }
