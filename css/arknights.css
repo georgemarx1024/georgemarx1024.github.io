@@ -4807,6 +4807,9 @@ body.ak-blog-list-page .ak-blog-shell {
 [theme-mode=dark] .recent-post:hover .recent-info svg {
   color: #000;
 }
+[theme-mode=light] .read-more {
+  color: #000;
+}
 [theme-mode=light] .recent-post:hover .read-more {
   background-color: #000;
   color: #fff;
