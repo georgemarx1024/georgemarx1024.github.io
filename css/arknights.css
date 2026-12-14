@@ -4338,11 +4338,26 @@ aside {
   padding-top: 9.375rem;
 }
 aside {
-  transform: translateX(calc(25% - 10px));
+  margin-left: 0;
 }
-@media (max-width: 768px) {
+@media (min-width: 769px) and (max-width: 1023px) {
   aside {
-    transform: none;
+    margin-left: 32.5px;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1439px) {
+  aside {
+    margin-left: 47.5px;
+  }
+}
+@media (min-width: 1440px) and (max-width: 1911px) {
+  aside {
+    margin-left: 57.5px;
+  }
+}
+@media (min-width: 1912px) {
+  aside {
+    margin-left: 67.5px;
   }
 }
 @media (min-width: 769px) and (max-width: 1023px) {
@@ -4828,6 +4843,30 @@ body.ak-blog-list-page .ak-blog-shell {
 }
 #post-info span {
   white-space: nowrap;
+}
+@media (min-width: 1200px) {
+  body.ak-blog-list-page main {
+    overflow: hidden;
+  }
+  body.ak-blog-list-page article {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  body.ak-blog-list-page #blog-wrap {
+    height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+  }
+  body.ak-blog-list-page #blog-list {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  body.ak-blog-list-page #blog-list::-webkit-scrollbar {
+    display: none;
+  }
 }
 body.ak-home-page article {
   width: 100% !important;
