@@ -4909,6 +4909,13 @@ body.ak-blog-list-page .ak-blog-shell {
 [theme-mode=dark] #blog-list #ak-view-all .ak-view-all-link:hover {
   color: var(--theme-highlight);
 }
+#post-subtitle {
+  margin: 0.25rem 0 0.75rem;
+  padding: 0;
+  color: var(--theme-unimportant);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;
