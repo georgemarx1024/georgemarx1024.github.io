@@ -107,7 +107,8 @@
   }
 
   // 文章页：
-  //   1) 右侧「关于页同款」目录面板左边缘 = 顶栏「关于」的「关」左边缘（位置固定不动）
+  //   1) 右侧「关于页同款」目录面板：左边缘 = 顶栏「关于」的「关」左边缘，
+  //      上边缘 = 文章板块 #post-bg 的上边缘（面板整块据此上下移动）
   //   2) #post-bg（文章板块）右边缘 = 目录面板左边缘 − 关于页「内容列→目录」的间距（2.5rem，
   //      即与关于页一样的板块↔目录间距）；目录不可用时退回「顶栏 LINKS 的 S 右边缘 + 5px」
   //   3) #post-bg 左边缘 = CSS 默认位置再向左移 x/2，
@@ -120,7 +121,9 @@
     bg.style.marginLeft = '';
     if (toc) {
       toc.style.left = '';
+      toc.style.top = '';
       toc.style.maxWidth = '';
+      toc.style.maxHeight = '';
     }
     if (window.innerWidth < 1200) return;
 
@@ -140,13 +143,20 @@
       }
     }
 
-    // 目录面板位置（左边缘贴顶栏「关于」的「关」，位置不变）
+    // 目录面板位置：左边缘贴顶栏「关于」的「关」；上边缘与文章板块（#post-bg）上边缘平齐，
+    // 以此为准整块目录面板跟着上下移动（面板是 fixed，所以 top 要按「未滚动时」的板块 top 算）
     var tocLeft = null;
     if (toc) {
       var aboutCn = findAboutCn();
       if (aboutCn) {
         tocLeft = Math.round(aboutCn.getBoundingClientRect().left);
         toc.style.left = tocLeft + 'px';
+        var mainEl = document.querySelector('main');
+        var scrolled = mainEl ? mainEl.scrollTop : 0;
+        var tocTop = Math.round(bg.getBoundingClientRect().top + scrolled);
+        toc.style.top = tocTop + 'px';
+        // 面板底部留 24px，避免溢出视口（原来 CSS 里写的 100vh - 13rem 是按 top 150 算的）
+        toc.style.maxHeight = Math.max(200, window.innerHeight - tocTop - 24) + 'px';
         // 目录面板按内容撑开（不换行），但不超过视口右边缘
         toc.style.maxWidth = Math.max(240, window.innerWidth - tocLeft - 24) + 'px';
       }

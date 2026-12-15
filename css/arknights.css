@@ -3364,7 +3364,7 @@ body.ak-about-page .ak-about-shell > .ak-home-footer {
 }
 .ak-about-meta .ak-meta-num {
   font-family: inherit;
-  font-style: normal;
+  font-style: italic;
 }
 .ak-about-meta .ak-meta-sep {
   margin: 0 0.35rem;
@@ -5014,6 +5014,9 @@ body.ak-post-pending #post-bg {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+body.ak-post-page .bottom-btn #to-top {
+  display: none !important;
 }
 body.ak-home-page article {
   width: 100% !important;

@@ -1169,11 +1169,15 @@ class Scroll {
     totop;
     scrolltop = () => {
         getElement('main').scroll({ top: 0, left: 0, behavior: 'smooth' });
-        this.totop.style.opacity = '0';
         this.getingtop = true;
+        // 文章页不再渲染「回到顶部」箭头（bottom-btn.pug），这里要判空
+        if (!this.totop) return;
+        this.totop.style.opacity = '0';
         setTimeout(() => this.totop.style.display = 'none', 300);
     };
     totopChange = (top) => {
+        // 文章页没有这个箭头，直接跳过
+        if (!this.totop) return;
         if (top < -200) {
             this.totop.style.display = '';
             this.visible = true;
