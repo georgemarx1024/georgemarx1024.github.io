@@ -161,8 +161,36 @@
       titleLink.addEventListener('click', state.onTitleClick)
     }
 
+    // 文章页的目录面板是「position: fixed + overflow: auto」：滚轮落在它上面时，
+    // 浏览器会按固定定位元素的包含块去找可滚容器，找到的是文档本身（本站文档不滚，
+    // 真正滚动的是 main），于是鼠标停在目录上就滚不动页面。
+    // 这里自己把滚轮转给 main：面板自己还能滚就先滚面板，滚到头（或本来就滚不动）再滚页面。
+    var panel = links[0].closest ? links[0].closest('.ak-post-toc') : null
+    if (panel && panel.dataset.akWheelBound !== '1') {
+      panel.dataset.akWheelBound = '1'
+      panel.addEventListener(
+        'wheel',
+        function (ev) {
+          var target = scroller || document.documentElement
+          var canPanelScroll = panel.scrollHeight - panel.clientHeight > 1
+          if (canPanelScroll) {
+            var goingUp = ev.deltaY < 0
+            var atTop = panel.scrollTop <= 0
+            var atBottom = panel.scrollTop + panel.clientHeight >= panel.scrollHeight - 1
+            // 面板自己在这方向上还能滚，就交给它自己滚
+            if ((goingUp && !atTop) || (!goingUp && !atBottom)) return
+          }
+          ev.preventDefault()
+          if (scroller) scroller.scrollTop += ev.deltaY
+          else window.scrollBy(0, ev.deltaY)
+        },
+        { passive: false }
+      )
+    }
+
     links.forEach(function (a) {
       if (a.dataset.akTocBound === '1') return
+
       a.dataset.akTocBound = '1'
       a.addEventListener('click', function (ev) {
         ev.preventDefault()
