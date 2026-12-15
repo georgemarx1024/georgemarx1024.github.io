@@ -33,6 +33,24 @@
     state.scroller = null
   }
 
+  // 锚点解析：文章页的目录 href 是 URL 编码的中文（#%E4%B8%8D…），
+  // 而标题 id 是原文，直接 querySelector 会抛 SyntaxError，这里先解码再按 id 取。
+  function resolveTarget(href) {
+    if (!href) return null
+    var raw = href.charAt(0) === '#' ? href.slice(1) : href
+    var id = raw
+    try {
+      id = decodeURIComponent(raw)
+    } catch (e) {}
+    var el = document.getElementById(id) || document.getElementById(raw)
+    if (el) return el
+    try {
+      return document.querySelector(href)
+    } catch (e) {
+      return null
+    }
+  }
+
   function init() {
     cleanup()
 
@@ -42,7 +60,7 @@
     var scroller = document.querySelector('main')
     var titleLink = document.querySelector('.ak-toc-title-link')
     var secs = links.map(function (a) {
-      return document.querySelector(a.getAttribute('href'))
+      return resolveTarget(a.getAttribute('href'))
     })
 
     state.scroller = scroller
@@ -112,7 +130,7 @@
       a.dataset.akTocBound = '1'
       a.addEventListener('click', function (ev) {
         ev.preventDefault()
-        var sec = document.querySelector(a.getAttribute('href'))
+        var sec = resolveTarget(a.getAttribute('href'))
         if (!sec) return
         var dest = 0
         if (scroller) {

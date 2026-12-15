@@ -4916,6 +4916,79 @@ body.ak-blog-list-page .ak-blog-shell {
   font-size: 0.95rem;
   line-height: 1.6;
 }
+body.ak-post-page #about {
+  display: none;
+}
+body.ak-post-page #toc-div {
+  display: none;
+}
+.ak-post-toc {
+  position: fixed;
+  top: 9.375rem;
+  left: auto;
+  min-width: 15rem;
+  width: max-content;
+  max-height: calc(100vh - 13rem);
+  overflow: auto;
+  z-index: 50;
+}
+.ak-post-toc .ak-toc-link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ak-post-toc .ak-toc-item.ak-toc-depth-1 .ak-toc-link {
+  padding-left: 1.5rem;
+}
+.ak-post-toc .ak-toc-item.ak-toc-depth-2 .ak-toc-link {
+  padding-left: 2.25rem;
+}
+.ak-post-toc .ak-toc-item.ak-toc-depth-3 .ak-toc-link {
+  padding-left: 3rem;
+}
+@media (max-width: 1199px) {
+  .ak-post-toc {
+    display: none;
+  }
+}
+body.ak-post-page #post-bg {
+  transition: background-color 1s, color 1s;
+}
+body.ak-post-pending #post-bg {
+  visibility: hidden;
+}
+#post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 6px 0 0;
+  padding: 0;
+  font-size: 0.82em;
+  color: var(--theme-text-light);
+}
+#post-meta span.date,
+#post-meta span.read-time,
+#post-meta span.lang,
+#post-meta span.tags {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 16px;
+  vertical-align: middle;
+  font-family: 'JetBrains Mono', 'Microsoft YaHei', sans-serif;
+}
+#post-meta svg {
+  width: 1em;
+  height: 1em;
+  margin-right: 4px;
+  vertical-align: -0.125em;
+  flex: none;
+  color: inherit;
+}
+#post-meta span.tags a {
+  margin-right: 4px;
+  color: inherit;
+  text-decoration: none;
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;

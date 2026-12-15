@@ -17,6 +17,179 @@
     return acts ? acts.querySelector('.ak-btn, button') : null;
   }
 
+  function findAboutCn() {
+    var a =
+      document.querySelector('.ak-nav a[href="/about"]') ||
+      document.querySelector('.ak-nav a[href="/about/"]');
+    return a ? a.querySelector('.ak-nav-cn') || a : null;
+  }
+
+  function findLogo() {
+    var img = document.querySelector('.ak-logo img');
+    return img || document.querySelector('.ak-logo') || null;
+  }
+
+  // 「顶栏 logo 的右边缘」= logo 图片里中文站名最后一个字（…花圃 的「圃」）的最右边，
+  // 不是图片盒子的右边缘（图片右侧自带留白）。这里用 canvas 量一次图片内最上面那条
+  // 墨迹带（中文站名那一行）最右侧有像素的列，得到它在图片宽度中的相对位置并缓存。
+  // 量不出来时用 LOGO_INK_RATIO_FALLBACK（= title_logo.png 实测：3458 / 3800 = 0.91）。
+  var LOGO_INK_RATIO_FALLBACK = 0.91;
+  var logoInkRatio = null;
+
+  function measureLogoInkRatio(img) {
+    if (logoInkRatio !== null) return logoInkRatio;
+    try {
+      var natW = img.naturalWidth;
+      var natH = img.naturalHeight;
+      if (!natW || !natH) return null;
+      var w = Math.min(1000, natW);
+      var h = Math.round(natH * (w / natW));
+      var cv = document.createElement('canvas');
+      cv.width = w;
+      cv.height = h;
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      var data = ctx.getImageData(0, 0, w, h).data;
+      var ALPHA_MIN = 16;
+      // 第一条墨迹带（最上面那一行字）
+      var bandStart = -1;
+      var bandEnd = -1;
+      for (var y = 0; y < h; y++) {
+        var ink = 0;
+        for (var x = 0; x < w; x++) {
+          if (data[(y * w + x) * 4 + 3] > ALPHA_MIN) {
+            ink = 1;
+            break;
+          }
+        }
+        if (ink) {
+          if (bandStart < 0) bandStart = y;
+          bandEnd = y;
+        } else if (bandStart >= 0) break;
+      }
+      if (bandStart < 0) return null;
+      var maxX = -1;
+      for (var y2 = bandStart; y2 <= bandEnd; y2++) {
+        for (var x2 = w - 1; x2 > maxX; x2--) {
+          if (data[(y2 * w + x2) * 4 + 3] > ALPHA_MIN) {
+            maxX = x2;
+            break;
+          }
+        }
+      }
+      if (maxX < 0) return null;
+      logoInkRatio = (maxX + 1) / w;
+      return logoInkRatio;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  // 返回 logo 里中文站名最后一个字的右边缘（视口 x 坐标）
+  function logoSiteNameRight() {
+    var el = findLogo();
+    if (!el) return null;
+    var rect = el.getBoundingClientRect();
+    var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+    var ratio = null;
+    if (img && img.complete && img.naturalWidth) ratio = measureLogoInkRatio(img);
+    if (ratio == null) ratio = LOGO_INK_RATIO_FALLBACK;
+    return Math.round(rect.left + rect.width * ratio);
+  }
+
+  // 文章页：
+  //   1) #post-bg（文章板块）右边缘 = 顶栏「LINKS」的 S 右边缘 + 5px
+  //   2) #post-bg 左边缘 = CSS 默认位置再向左移 x/2，
+  //      x = 板块左边缘到顶栏左上角 logo（中文站名最后一个字「圃」）右边缘的距离
+  //      （右边缘不变，板块左侧变宽）
+  //   3) 右侧「关于页同款」目录面板左边缘 = 顶栏「关于」的「关」左边缘
+  function applyPostAlign() {
+    var bg = document.getElementById('post-bg');
+    if (!bg) return;
+    var toc = document.querySelector('.ak-post-toc');
+    bg.style.width = '';
+    bg.style.marginLeft = '';
+    if (toc) {
+      toc.style.left = '';
+      toc.style.maxWidth = '';
+    }
+    if (window.innerWidth < 1200) return;
+
+    // 基准位置（CSS 默认 margin-left）下的左边缘与 margin
+    var baseLeft = Math.round(bg.getBoundingClientRect().left);
+    var baseMargin = parseFloat(getComputedStyle(bg).marginLeft) || 0;
+
+    // 左边缘：向 logo 方向挪 x/2（x ≤ 0 时说明已经贴到/越过 logo，不动）
+    var logoTextRight = logoSiteNameRight();
+    var left = baseLeft;
+    if (logoTextRight != null) {
+      var x = baseLeft - logoTextRight;
+      if (x > 0) {
+        var shift = Math.round(x / 2);
+        left = baseLeft - shift;
+        bg.style.marginLeft = baseMargin - shift + 'px';
+      }
+    }
+
+    var links = findLinks();
+    if (links) {
+      var en = links.querySelector('.ak-nav-en') || links;
+      var right = Math.round(en.getBoundingClientRect().right) + 5;
+      if (right > left) bg.style.width = right - left + 'px';
+    }
+
+    if (toc) {
+      var aboutCn = findAboutCn();
+      if (aboutCn) {
+        var tocLeft = Math.round(aboutCn.getBoundingClientRect().left);
+        toc.style.left = tocLeft + 'px';
+        // 目录面板按内容撑开（不换行），但不超过视口右边缘
+        toc.style.maxWidth = Math.max(240, window.innerWidth - tocLeft - 24) + 'px';
+      }
+    }
+  }
+
+  function alignPost() {
+    if (!document.getElementById('post-bg')) return;
+    applyPostAlign();
+
+    // 宽度算完才放出文章板块：首屏（或 pjax 换页）时先挂着 pending 类，
+    // 免得读者先看到满宽板块、再看着它「变窄」。字体就绪后再算一次才放行。
+    if (fontsSettled()) revealPost();
+    else if (document.fonts && document.fonts.ready) {
+      document.fonts.ready
+        .then(function () {
+          applyPostAlign();
+          revealPost();
+        })
+        .catch(revealPost);
+    } else revealPost();
+  }
+
+  // ——— 文章板块进场前先隐藏（避免宽度先错后对的闪烁/变窄） ———
+  var pendingTimer = null;
+
+  function fontsSettled() {
+    return !document.fonts || document.fonts.status === 'loaded';
+  }
+
+  function markPostPending() {
+    var body = document.body;
+    if (!body || !document.getElementById('post-bg')) return;
+    body.classList.add('ak-post-pending');
+    if (pendingTimer) clearTimeout(pendingTimer);
+    // 兜底：字体迟迟不就绪也不让文章一直藏着
+    pendingTimer = setTimeout(revealPost, 1500);
+  }
+
+  function revealPost() {
+    if (pendingTimer) {
+      clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
+    if (document.body) document.body.classList.remove('ak-post-pending');
+  }
+
   function align() {
     var list = document.getElementById('blog-list');
     var tags = document.getElementById('blog-tags');
@@ -50,16 +223,17 @@
 
 
   // 页面类同步：pjax 只替换 main > article，body 类不会自动更新，
-  // 这里按路径重新设置（首页 / 关于 / 博客列表），保证各页布局正确。
+  // 这里按路径重新设置（首页 / 关于 / 博客列表 / 文章页），保证各页布局正确。
   function syncPageClass() {
     var path = location.pathname;
     var want = '';
     if (/^\/$/.test(path)) want = 'ak-home-page';
     else if (/^\/about\/?$/.test(path)) want = 'ak-about-page';
     else if (/^\/blog(\/page\/\d+)?\/?$/.test(path)) want = 'ak-blog-list-page';
+    else if (/^\/\d{4}\/\d{1,2}\/\d{1,2}\//.test(path)) want = 'ak-post-page';
     var body = document.body;
     if (!body) return;
-    ['ak-home-page', 'ak-about-page', 'ak-blog-list-page'].forEach(function (c) {
+    ['ak-home-page', 'ak-about-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
       body.classList.toggle(c, want === c);
     });
   }
@@ -68,17 +242,35 @@
   document.addEventListener('pjax:complete', syncPageClass);
   if (document.readyState !== 'loading') syncPageClass();
 
-  window.addEventListener('load', align);
-  window.addEventListener('resize', align);
-  document.addEventListener('pjax:success', align);
+  function alignAll() {
+    align();
+    alignPost();
+  }
+
+  // pjax 换页：新文章先挂 pending，对齐完（同一帧内）再放出来
+  function onPjax() {
+    syncPageClass();
+    markPostPending();
+    alignAll();
+  }
+
+  window.addEventListener('load', alignAll);
+  window.addEventListener('resize', alignAll);
+  document.addEventListener('pjax:success', onPjax);
+
+  // 首屏：本脚本改为同步（非 defer）加载，因此这里是解析到 </body> 前执行，
+  // 早于首帧绘制 —— 先把文章板块挂上 pending，算好宽度再放行，读者看不到板块变窄。
+  syncPageClass();
+  markPostPending();
+  alignAll();
+
   // 字体/布局可能稍后才稳定：加载后 3 秒内逐帧重算，确保最终收敛
   var t0 = performance.now();
   (function tick() {
-    align();
+    alignAll();
     if (performance.now() - t0 < 3000) requestAnimationFrame(tick);
   })();
   if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(align).catch(function () {});
+    document.fonts.ready.then(alignAll).catch(function () {});
   }
-  if (document.readyState !== 'loading') align();
 })();
