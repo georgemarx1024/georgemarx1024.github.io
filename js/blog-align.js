@@ -249,6 +249,24 @@
   }
 
 
+  // 底栏位置同步：文章页的 .ak-blog-shell 渲染在 main 内部（跟着内容滚、物理在最下面），
+  // 其它页在 body 里（博客列表页靠 body 的 flex 列布局钉在底部）。
+  // pjax 只替换 main > article 与 #aside-block，底栏不会被带进来/带出去，
+  // 所以从列表页 pjax 进文章页时底栏会留在 body、跑到 main 下面（不再随内容滚动）——
+  // 这里按当前页面类型把它挪到该在的位置。
+  function syncFooterPlacement() {
+    var body = document.body;
+    var mainEl = document.querySelector('main');
+    var shell = document.querySelector('.ak-blog-shell');
+    if (!body || !mainEl || !shell) return;
+    var isPost = body.classList.contains('ak-post-page');
+    if (isPost) {
+      if (shell.parentElement !== mainEl) mainEl.appendChild(shell);
+    } else if (shell.parentElement === mainEl) {
+      body.appendChild(shell);
+    }
+  }
+
   // 页面类同步：pjax 只替换 main > article，body 类不会自动更新，
   // 这里按路径重新设置（首页 / 关于 / 博客列表 / 文章页），保证各页布局正确。
   function syncPageClass() {
@@ -263,6 +281,7 @@
     ['ak-home-page', 'ak-about-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
       body.classList.toggle(c, want === c);
     });
+    syncFooterPlacement();
   }
   window.addEventListener('load', syncPageClass);
   document.addEventListener('pjax:success', syncPageClass);

@@ -4790,7 +4790,7 @@ html:not(.ak-entrance) .ak-loading {
     margin-top: 1.5rem;
   }
 }
-body:not(.ak-blog-list-page) .ak-blog-shell {
+body:not(.ak-blog-list-page):not(.ak-post-page) .ak-blog-shell {
   display: none;
 }
 body.ak-blog-list-page {
@@ -4807,6 +4807,13 @@ body.ak-blog-list-page main {
 }
 body.ak-blog-list-page .ak-blog-shell {
   flex: 0 0 auto;
+}
+body.ak-post-page main {
+  flex-wrap: wrap;
+}
+body.ak-post-page .ak-blog-shell {
+  flex: 0 0 100%;
+  width: 100%;
 }
 [theme-mode=dark] .recent-post h1.recent-title {
   transition: none;
