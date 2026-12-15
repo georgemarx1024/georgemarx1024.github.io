@@ -282,6 +282,7 @@
       body.classList.toggle(c, want === c);
     });
     syncFooterPlacement();
+    watchArticle();
   }
   window.addEventListener('load', syncPageClass);
   document.addEventListener('pjax:success', syncPageClass);
@@ -293,22 +294,68 @@
     alignPost();
   }
 
+  // 换页后布局可能还要过一小会儿才定下来（body 类切换让 aside 重新显示、
+  // 新文章的字形/图片加载等）—— 只算一次容易算在旧布局上，
+  // 于是隔一段时间就永远停在错的位置（表现为「要刷新一次才对上」）。
+  // 所以换页后再跑一段逐帧重算，和首屏那 3 秒一样。
+  function kickRealign() {
+    var start = performance.now();
+    (function tickAfterPjax() {
+      alignAll();
+      if (performance.now() - start < 3000) requestAnimationFrame(tickAfterPjax);
+    })();
+  }
+
   // pjax 换页：新文章先挂 pending，对齐完（同一帧内）再放出来
   function onPjax() {
     syncPageClass();
     markPostPending();
     alignAll();
+    kickRealign();
   }
 
   window.addEventListener('load', alignAll);
   window.addEventListener('resize', alignAll);
   document.addEventListener('pjax:success', onPjax);
+  // pjax:complete 比 success 晚，主题/其它脚本可能在这中间改了 DOM，
+  // 这里再校一次（不重复挂 pending，避免闪）
+  document.addEventListener('pjax:complete', function () {
+    syncPageClass();
+    alignAll();
+  });
 
   // 首屏：本脚本改为同步（非 defer）加载，因此这里是解析到 </body> 前执行，
   // 早于首帧绘制 —— 先把文章板块挂上 pending，算好宽度再放行，读者看不到板块变窄。
   syncPageClass();
   markPostPending();
   alignAll();
+
+  // 布局变化兜底：body / main 尺寸一变就重新对齐一次（换页后 aside 重新显示、
+  // 滚动条出现/消失、字体替换、窗口缩放都会触发；用 rAF 去抖，避免连续回调里
+  // 反复写样式）。这样即使某一次对齐算在了尚未定型的布局上，也会被立刻纠正。
+  var layoutObserver = null;
+  if (typeof ResizeObserver !== 'undefined') {
+    var roQueued = false;
+    var relayout = function () {
+      if (roQueued) return;
+      roQueued = true;
+      requestAnimationFrame(function () {
+        roQueued = false;
+        alignAll();
+      });
+    };
+    layoutObserver = new ResizeObserver(relayout);
+    if (document.body) layoutObserver.observe(document.body);
+    var mainNow = document.querySelector('main');
+    if (mainNow) layoutObserver.observe(mainNow);
+  }
+  // article 换页后会被整个替换，所以每次同步页面类时重新挂上观察
+  function watchArticle() {
+    if (!layoutObserver) return;
+    var art = document.querySelector('main > article');
+    if (art) layoutObserver.observe(art);
+  }
+  watchArticle();
 
   // 字体/布局可能稍后才稳定：加载后 3 秒内逐帧重算，确保最终收敛
   var t0 = performance.now();
