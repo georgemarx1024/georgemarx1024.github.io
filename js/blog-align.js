@@ -97,12 +97,21 @@
     return Math.round(rect.left + rect.width * ratio);
   }
 
+  // 关于页「内容列右边缘 → 目录左边缘」的间距：about.styl 里
+  // .ak-about { grid-template-columns: minmax(0, 47.5rem) 15rem; gap: 2.5rem }，
+  // 这个 gap 就是内容列与目录之间的距离（实测 2048/2560/1600/1280 都是 40px）。
+  // 用 rem × 根字号换算，跟随根字号变化。
+  function aboutTocGap() {
+    var root = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    return Math.round(2.5 * root);
+  }
+
   // 文章页：
-  //   1) #post-bg（文章板块）右边缘 = 顶栏「LINKS」的 S 右边缘 + 5px
-  //   2) #post-bg 左边缘 = CSS 默认位置再向左移 x/2，
+  //   1) 右侧「关于页同款」目录面板左边缘 = 顶栏「关于」的「关」左边缘（位置固定不动）
+  //   2) #post-bg（文章板块）右边缘 = 目录面板左边缘 − 关于页「内容列→目录」的间距（2.5rem，
+  //      即与关于页一样的板块↔目录间距）；目录不可用时退回「顶栏 LINKS 的 S 右边缘 + 5px」
+  //   3) #post-bg 左边缘 = CSS 默认位置再向左移 x/2，
   //      x = 板块左边缘到顶栏左上角 logo（中文站名最后一个字「圃」）右边缘的距离
-  //      （右边缘不变，板块左侧变宽）
-  //   3) 右侧「关于页同款」目录面板左边缘 = 顶栏「关于」的「关」左边缘
   function applyPostAlign() {
     var bg = document.getElementById('post-bg');
     if (!bg) return;
@@ -131,22 +140,30 @@
       }
     }
 
-    var links = findLinks();
-    if (links) {
-      var en = links.querySelector('.ak-nav-en') || links;
-      var right = Math.round(en.getBoundingClientRect().right) + 5;
-      if (right > left) bg.style.width = right - left + 'px';
-    }
-
+    // 目录面板位置（左边缘贴顶栏「关于」的「关」，位置不变）
+    var tocLeft = null;
     if (toc) {
       var aboutCn = findAboutCn();
       if (aboutCn) {
-        var tocLeft = Math.round(aboutCn.getBoundingClientRect().left);
+        tocLeft = Math.round(aboutCn.getBoundingClientRect().left);
         toc.style.left = tocLeft + 'px';
         // 目录面板按内容撑开（不换行），但不超过视口右边缘
         toc.style.maxWidth = Math.max(240, window.innerWidth - tocLeft - 24) + 'px';
       }
     }
+
+    // 右边缘：距目录左缘 = 关于页「内容列→目录」的间距
+    var right = null;
+    if (tocLeft != null) {
+      right = tocLeft - aboutTocGap();
+    } else {
+      var links = findLinks();
+      if (links) {
+        var en = links.querySelector('.ak-nav-en') || links;
+        right = Math.round(en.getBoundingClientRect().right) + 5;
+      }
+    }
+    if (right != null && right > left) bg.style.width = right - left + 'px';
   }
 
   function alignPost() {

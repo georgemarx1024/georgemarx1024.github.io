@@ -4989,6 +4989,32 @@ body.ak-post-pending #post-bg {
   color: inherit;
   text-decoration: none;
 }
+#post-meta .ak-about-meta {
+  margin-left: auto;
+  margin-right: 0;
+  white-space: nowrap;
+}
+#post-content h1:target .headerlink,
+#post-content h2:target .headerlink,
+#post-content h3:target .headerlink,
+#post-content h4:target .headerlink,
+#post-content h5:target .headerlink,
+#post-content h6:target .headerlink {
+  background-color: var(--theme-highlight);
+}
+#post-content h1.ak-toc-current .headerlink,
+#post-content h2.ak-toc-current .headerlink,
+#post-content h3.ak-toc-current .headerlink,
+#post-content h4.ak-toc-current .headerlink,
+#post-content h5.ak-toc-current .headerlink,
+#post-content h6.ak-toc-current .headerlink {
+  background-color: var(--theme-subcolor);
+}
+.ak-post-toc .ak-toc-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 body.ak-home-page article {
   width: 100% !important;
   margin: 0 !important;

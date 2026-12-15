@@ -101,9 +101,47 @@
       .catch(function () {})
   }
 
+  // ——— 文章页：四元素行右侧的「浏览量」（关于页同款样式，数字用 umami 按本篇 URL 取）———
+  // 评论量这边保持「—」占位（本站未启用评论系统）
+  function loadPostViews() {
+    var el = document.getElementById('post-meta-pv')
+    if (!el || el.dataset.akViewsDone === '1') return
+    el.dataset.akViewsDone = '1'
+    // umami 里存的是解码后的路径（含中文原字和空格），不是 %XX 编码的形式：
+    // 实测 /2026/12/14/我的第一篇 • 个人网站存在的意义/ → 有数据，
+    // 同样的 %E6%88%91… 编码路径 → 0。所以这里先 decodeURIComponent。
+    var pageUrl = location.pathname
+    try {
+      pageUrl = decodeURIComponent(pageUrl)
+    } catch (e) {}
+    fetch(UMAMI_BASE + '/api/share/' + UMAMI_SHARE)
+      .then(function (r) { return r.json() })
+      .then(function (info) {
+        var wid = info && info.websiteId
+        var tok = info && info.token
+        if (!wid || !tok) return
+        return fetch(
+          UMAMI_BASE +
+            '/api/websites/' +
+            wid +
+            '/stats?startAt=0&endAt=' +
+            Date.now() +
+            '&url=' +
+            encodeURIComponent(pageUrl),
+          { headers: { 'x-umami-share-token': tok } }
+        )
+          .then(function (r) { return r.json() })
+          .then(function (s) {
+            if (s && s.pageviews) el.textContent = String(s.pageviews.value || 0)
+          })
+      })
+      .catch(function () {})
+  }
+
   function init() {
     refreshSocial()
     loadViews()
+    loadPostViews()
   }
 
   if (document.readyState === 'loading') {

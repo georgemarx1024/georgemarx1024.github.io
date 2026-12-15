@@ -5,6 +5,8 @@
 ;(function () {
   var state = {
     timer: null,
+    clicked: null,
+    clickedSeen: false,
     scroller: null,
     onScroll: null,
     onResize: null,
@@ -31,6 +33,8 @@
     }
     state.titleLink = null
     state.scroller = null
+    state.clicked = null
+    state.clickedSeen = false
   }
 
   // 锚点解析：文章页的目录 href 是 URL 编码的中文（#%E4%B8%8D…），
@@ -106,6 +110,38 @@
         item.classList.toggle('is-read', !st.inView && st.progress === 1)
         if (bar) bar.style.height = st.progress * 90 + '%'
       })
+
+      // 标题左侧竖线的黄色高亮（.ak-toc-current）**只由点击目录触发**，
+      // 不再按滚动位置自动点任何标题（以前滚到底会把最后一个标题「总结」点亮，已去掉）。
+      // 点击后的高亮只在该标题还在视口内时保留，滚离视口就取消 —— 避免一直黄着。
+      if (state.clicked != null) {
+        var cst = states[state.clicked]
+        if (cst && cst.inView) {
+          state.clickedSeen = true
+        } else if (state.clickedSeen) {
+          state.clicked = null
+          state.clickedSeen = false
+          markCurrent(null)
+        }
+      }
+    }
+
+    // 固定顶栏高度：点目录时目标标题要落在顶栏下沿之下，
+    // 否则标题（和它左侧那根高亮竖线）会被顶栏的渐变遮罩压暗
+    function headerHeight() {
+      var hdr = document.querySelector('.ak-header')
+      if (!hdr) return 0
+      var pos = getComputedStyle(hdr).position
+      if (pos !== 'fixed' && pos !== 'sticky') return 0
+      return Math.round(hdr.getBoundingClientRect().height) || 0
+    }
+
+    // 把 .ak-toc-current（标题左侧竖线高亮为黄色）打到第 idx 个标题上（点击目录时调用）
+    function markCurrent(idx) {
+      secs.forEach(function (sec, i) {
+        if (!sec || !sec.classList) return
+        sec.classList.toggle('ak-toc-current', i === idx)
+      })
     }
 
     state.onScroll = highlight
@@ -133,14 +169,20 @@
         var sec = resolveTarget(a.getAttribute('href'))
         if (!sec) return
         var dest = 0
+        var offset = headerHeight() + 16
         if (scroller) {
-          dest = sec.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16
+          dest = sec.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - offset
           scroller.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' })
         } else {
-          dest = sec.getBoundingClientRect().top + window.scrollY - 16
+          dest = sec.getBoundingClientRect().top + window.scrollY - offset
           window.scrollTo({ top: Math.max(0, dest), behavior: 'smooth' })
         }
         if (history && history.pushState) history.pushState(null, '', a.getAttribute('href'))
+        // 立即把「当前标题」打到刚点的这一项上（平滑滚动过程中就能看到黄色竖线，
+        // 滚定后 highlight() 会按实际位置再校准一次）
+        state.clicked = links.indexOf(a)
+        state.clickedSeen = false
+        markCurrent(state.clicked)
       })
     })
   }
