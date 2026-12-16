@@ -274,11 +274,12 @@
     var want = '';
     if (/^\/$/.test(path)) want = 'ak-home-page';
     else if (/^\/about\/?$/.test(path)) want = 'ak-about-page';
+    else if (/^\/projects\/?$/.test(path)) want = 'ak-projects-page';
     else if (/^\/blog(\/page\/\d+)?\/?$/.test(path)) want = 'ak-blog-list-page';
     else if (/^\/\d{4}\/\d{1,2}\/\d{1,2}\//.test(path)) want = 'ak-post-page';
     var body = document.body;
     if (!body) return;
-    ['ak-home-page', 'ak-about-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
+    ['ak-home-page', 'ak-about-page', 'ak-projects-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
       body.classList.toggle(c, want === c);
     });
     syncFooterPlacement();

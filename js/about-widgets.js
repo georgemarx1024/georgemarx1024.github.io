@@ -73,8 +73,15 @@
       el.textContent = text
     }
 
+    // umami 里存的是解码后的路径：关于页是 /about/，项目页是 /projects/，
+    // 所以按当前路径取（原来写死 '/about/'，项目页会显示关于页的数字）
+    var pageUrl = location.pathname
+    try {
+      pageUrl = decodeURIComponent(pageUrl)
+    } catch (e) {}
+
     function stats(wid, tok, startAt, endAt, cb) {
-      fetch(UMAMI_BASE + '/api/websites/' + wid + '/stats?startAt=' + startAt + '&endAt=' + endAt + '&url=' + encodeURIComponent('/about/'), {
+      fetch(UMAMI_BASE + '/api/websites/' + wid + '/stats?startAt=' + startAt + '&endAt=' + endAt + '&url=' + encodeURIComponent(pageUrl), {
         headers: { 'x-umami-share-token': tok },
       })
         .then(function (r) { return r.json() })
