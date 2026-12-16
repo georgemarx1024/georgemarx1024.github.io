@@ -5321,6 +5321,25 @@ body.ak-home-page main::-webkit-scrollbar {
   background-color: transparent;
   border-bottom-color: rgba(25,209,255,0.45);
 }
+.ak-home .ak-home-proj-stats {
+  margin: 0.3rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1.5rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--theme-border-soft);
+  border-radius: 1rem;
+  background: var(--theme-bg-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--theme-text-light);
+}
+.ak-home .ak-proj-num {
+  font-family: 'Sarasa Mono SC', '等距更纱黑体 SC', 'Sarasa Fixed SC', 'JetBrains Mono', monospace !important;
+  font-weight: 700;
+}
 .ak-home .ak-home-about-title {
   margin: 0;
   font-size: 1rem;
