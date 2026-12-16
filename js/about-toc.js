@@ -103,6 +103,17 @@
 
     bindAnchorScroll()
 
+    // 跨页锚点（关于页「赞助我」→ /projects/#sponsorship）：pjax 换页后它自己用
+    // window.scrollTo(0, offsetTop) 定位，可本站滚动的是 main、不是 window，等于没滚。
+    // 这里在换页（init 也会被 pjax:complete / pjax:success 触发）时补一次 main 的滚动。
+    function scrollToHash() {
+      if (!location.hash || location.hash === '#' || location.hash === '#top') return
+      var target = resolveTarget(location.hash)
+      if (!target) return
+      smoothScrollTo(target)
+    }
+    scrollToHash()
+
     var links = Array.prototype.slice.call(document.querySelectorAll('.ak-toc-link'))
     if (!links.length) return
 

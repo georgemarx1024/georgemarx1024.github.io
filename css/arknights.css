@@ -3964,6 +3964,57 @@ html[theme-mode='light'] .ak-about-badge .badge-white {
     min-width: 0;
   }
 }
+.ak-about-sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  margin: 0 0 1.5rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #dfdfe2;
+  border-radius: 0.5rem;
+  background: #f4f4f5;
+  color: #45454a;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  text-decoration: none;
+  box-sizing: border-box;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ak-about-sponsor svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+.ak-about-sponsor .ak-sponsor-arrow-line {
+  transform: translateX(1rem) scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+.ak-about-sponsor .ak-sponsor-arrow-head {
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+}
+.ak-about-sponsor:hover {
+  color: var(--ak-about-accent);
+  background: #e6e6e6;
+}
+.ak-about-sponsor:hover .ak-sponsor-arrow-line {
+  transform: translateX(0.25rem) scaleX(1);
+}
+.ak-about-sponsor:hover .ak-sponsor-arrow-head {
+  transform: translateX(0.25rem);
+}
+:root[theme-mode='dark'] .ak-about-sponsor {
+  border-color: #38383d;
+  background: #1f1f23;
+  color: #bcbcc2;
+}
+:root[theme-mode='dark'] .ak-about-sponsor:hover {
+  background: #3d3d42;
+  color: var(--ak-about-accent);
+}
 @-moz-keyframes ak-fade-in-up {
   0% {
     opacity: 0;
