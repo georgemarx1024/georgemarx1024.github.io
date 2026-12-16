@@ -5669,6 +5669,35 @@ body.ak-projects-page .bottom-btn #to-top {
 .ak-gh-dot.lvl4 {
   background: var(--ak-about-accent);
 }
+.ak-proj-link {
+  color: inherit;
+  padding: 0;
+  text-decoration: underline;
+  transition: color 0.2s;
+}
+.ak-proj-link:hover,
+.ak-proj-link:active {
+  color: var(--ak-about-accent);
+  background-color: transparent;
+}
+.ak-proj-mail {
+  font-family: 'Sarasa Mono SC', '等距更纱黑体 SC', 'Sarasa Fixed SC', 'JetBrains Mono', monospace !important;
+  background-color: #f4f4f5;
+  color: #09090b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  padding: 4.2px 7px !important;
+  border: 1px solid #dfdfe2;
+  border-radius: 8px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+:root[theme-mode='dark'] .ak-proj-mail {
+  background-color: #1f1f23;
+  color: #fafafa;
+  border-color: #38383d;
+}
 .ak-proj-sponsor {
   display: inline-flex;
   align-items: center;
@@ -5779,6 +5808,7 @@ a.ak-proj-title:active {
 .ak-sponsor-cards {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 1rem;
   margin: 0.75rem 0 1.5rem;
 }
