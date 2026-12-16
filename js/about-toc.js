@@ -58,10 +58,54 @@
   function init() {
     cleanup()
 
+    var scroller = document.querySelector('main')
+
+    // 页面内锚点（项目页「赞助我」→ #sponsorship）：浏览器原生锚点跳转是「瞬移」，
+    // 这里改成和点目录同一套的平滑滚动（偏移 headerHeight()+16，标题落在固定顶栏下沿之下）。
+    // 目录项自己有 handler（.ak-toc-link / .ak-toc-title-link），这里跳过；
+    // 目标不存在的锚点（如 #comments）不拦，保持浏览器原生行为。
+    function smoothScrollTo(sec) {
+      var reduce =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      var behavior = reduce ? 'auto' : 'smooth'
+      var offset = headerHeight() + 16
+      var dest
+      if (scroller) {
+        dest =
+          sec.getBoundingClientRect().top -
+          scroller.getBoundingClientRect().top +
+          scroller.scrollTop -
+          offset
+        scroller.scrollTo({ top: Math.max(0, dest), behavior: behavior })
+      } else {
+        dest = sec.getBoundingClientRect().top + window.scrollY - offset
+        window.scrollTo({ top: Math.max(0, dest), behavior: behavior })
+      }
+    }
+
+    function bindAnchorScroll() {
+      var anchors = document.querySelectorAll('.ak-about-shell a[href^="#"]')
+      Array.prototype.forEach.call(anchors, function (a) {
+        if (a.classList.contains('ak-toc-link') || a.classList.contains('ak-toc-title-link')) return
+        if (a.dataset.akAnchorBound === '1') return
+        a.dataset.akAnchorBound = '1'
+        a.addEventListener('click', function (ev) {
+          var href = a.getAttribute('href')
+          if (!href || href === '#' || href === '#top') return
+          var sec = resolveTarget(href)
+          if (!sec) return
+          ev.preventDefault()
+          smoothScrollTo(sec)
+          if (history && history.pushState) history.pushState(null, '', href)
+        })
+      })
+    }
+
+    bindAnchorScroll()
+
     var links = Array.prototype.slice.call(document.querySelectorAll('.ak-toc-link'))
     if (!links.length) return
 
-    var scroller = document.querySelector('main')
     var titleLink = document.querySelector('.ak-toc-title-link')
     var secs = links.map(function (a) {
       return resolveTarget(a.getAttribute('href'))

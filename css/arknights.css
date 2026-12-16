@@ -5803,13 +5803,16 @@ a.ak-proj-title:active {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0b0b0f;
+  color: #45454a;
   transition: opacity 0.3s;
 }
 .ak-sponsor-icon svg {
   display: block;
   width: 5rem;
   height: 5rem;
+}
+:root[theme-mode='dark'] .ak-sponsor-icon {
+  color: #bcbcc2;
 }
 .ak-sponsor-card:hover .ak-sponsor-icon {
   opacity: 0;
