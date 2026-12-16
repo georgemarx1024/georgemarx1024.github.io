@@ -277,6 +277,16 @@
     else if (/^\/projects\/?$/.test(path)) want = 'ak-projects-page';
     else if (/^\/blog(\/page\/\d+)?\/?$/.test(path)) want = 'ak-blog-list-page';
     else if (/^\/\d{4}\/\d{1,2}\/\d{1,2}\//.test(path)) want = 'ak-post-page';
+    // 路径万一匹配不上（例如 /projects/index.html、老脚本、被改过的链接），
+    // 按页面内容兜底判断 —— 否则这里会把所有页面类都清掉，
+    // 关于页/项目页的壳层样式一丢，左侧栏又冒出来、正文被挤成窄条。
+    if (!want) {
+      if (document.querySelector('#blog-list')) want = 'ak-blog-list-page';
+      else if (document.querySelector('#post-bg')) want = 'ak-post-page';
+      else if (document.querySelector('.ak-projects-shell')) want = 'ak-projects-page';
+      else if (document.querySelector('.ak-home-shell')) want = 'ak-home-page';
+      else if (document.querySelector('.ak-about-shell')) want = 'ak-about-page';
+    }
     var body = document.body;
     if (!body) return;
     ['ak-home-page', 'ak-about-page', 'ak-projects-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
