@@ -5583,6 +5583,9 @@ body.ak-home-page main::-webkit-scrollbar {
   min-height: 0;
   width: 100%;
 }
+body.ak-projects-page .bottom-btn #to-top {
+  display: none !important;
+}
 .ak-gh-wrap {
   margin: 0.75rem 0 1.25rem;
 }
@@ -5671,16 +5674,18 @@ body.ak-home-page main::-webkit-scrollbar {
   align-items: center;
   gap: 0.25rem;
   width: fit-content;
-  margin: 0 0 1.5rem;
+  box-sizing: border-box;
+  margin: 0;
   padding: 0.25rem 0.5rem;
-  border: 1px solid var(--ak-about-border);
+  border: 1px solid #dfdfe2;
   border-radius: 0.5rem;
-  background: var(--ak-about-soft);
-  color: var(--ak-about-muted);
+  background: #f4f4f5;
+  color: #45454a;
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.25rem;
+  font-weight: 500;
   text-decoration: none;
-  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 .ak-proj-sponsor svg {
   display: block;
@@ -5688,8 +5693,17 @@ body.ak-home-page main::-webkit-scrollbar {
   height: 1.25rem;
 }
 .ak-proj-sponsor:hover {
-  background: var(--ak-about-card);
-  color: var(--ak-about-muted);
+  background: #e6e6e6;
+  color: var(--ak-about-accent);
+}
+:root[theme-mode='dark'] .ak-proj-sponsor {
+  border-color: #38383d;
+  background: #1f1f23;
+  color: #bcbcc2;
+}
+:root[theme-mode='dark'] .ak-proj-sponsor:hover {
+  background: #3d3d42;
+  color: var(--ak-about-accent);
 }
 .ak-proj-grid {
   display: grid;
