@@ -3259,12 +3259,14 @@ table .code {
   --ak-about-read-bar: rgba(0,0,0,0.28);
 }
 body.ak-about-page article,
-body.ak-projects-page article {
+body.ak-projects-page article,
+body.ak-links-page article {
   width: 100%;
   margin: 0;
 }
 body.ak-about-page main > aside,
-body.ak-projects-page main > aside {
+body.ak-projects-page main > aside,
+body.ak-links-page main > aside {
   display: none;
 }
 .ak-about-main {
@@ -3284,7 +3286,8 @@ body.ak-projects-page main > aside {
   }
 }
 body.ak-about-page .ak-about-shell > .ak-home-footer,
-body.ak-projects-page .ak-about-shell > .ak-home-footer {
+body.ak-projects-page .ak-about-shell > .ak-home-footer,
+body.ak-links-page .ak-about-shell > .ak-home-footer {
   margin-left: -1.5rem;
   margin-right: -1.5rem;
   margin-bottom: -4rem;
@@ -4114,12 +4117,14 @@ header .navItemTitle,
   color: #fff;
 }
 body.ak-about-page main,
-body.ak-projects-page main {
+body.ak-projects-page main,
+body.ak-links-page main {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 body.ak-about-page main::-webkit-scrollbar,
-body.ak-projects-page main::-webkit-scrollbar {
+body.ak-projects-page main::-webkit-scrollbar,
+body.ak-links-page main::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -5657,6 +5662,149 @@ body.ak-home-page main::-webkit-scrollbar {
 .ak-blog-shell {
   min-height: 0;
   width: 100%;
+}
+body.ak-links-page .bottom-btn #to-top {
+  display: none !important;
+}
+.ak-links-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0.5rem 0 2rem;
+}
+.ak-link-card {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ak-about-border);
+  border-radius: 1rem;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.ak-link-card:hover,
+.ak-link-card:active,
+.ak-link-card:hover:active {
+  background-color: var(--ak-about-soft);
+  color: inherit;
+}
+.ak-link-card-in {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+}
+.ak-link-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ak-about-card);
+}
+.ak-link-avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+}
+.ak-link-avatar-mask {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ak-about-strong);
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+.ak-link-avatar-mask svg {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 0.5rem 0 0;
+}
+.ak-link-avatar-mask svg line {
+  transform: translateX(1rem) scaleX(0);
+  transition: transform 0.3s ease-in-out;
+}
+.ak-link-avatar-mask svg polyline {
+  transform: translateX(0);
+  transition: transform 0.3s ease-in-out;
+}
+:root[theme-mode='dark'] .ak-link-avatar-mask svg {
+  stroke: #000;
+}
+:root[theme-mode='light'] .ak-link-avatar-mask svg {
+  stroke: #fff;
+}
+.ak-link-card:hover .ak-link-avatar-mask {
+  opacity: 0.5;
+}
+.ak-link-card:hover .ak-link-avatar-mask svg line {
+  transform: translateX(0.25rem) scaleX(1);
+}
+.ak-link-card:hover .ak-link-avatar-mask svg polyline {
+  transform: translateX(0.25rem);
+}
+.ak-link-backdrop {
+  position: absolute;
+  left: -0.5rem;
+  top: 0;
+  z-index: 0;
+  width: 66.6667%;
+  height: 100%;
+  margin: 0;
+  object-fit: cover;
+  opacity: 0.15;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, #000 100%);
+  mask-image: linear-gradient(to left, rgba(0,0,0,0) 0%, #000 100%);
+}
+.ak-link-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.ak-link-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--ak-about-strong);
+}
+.ak-link-desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--ak-about-muted);
+}
+@media (max-width: 1023px) {
+  .ak-links-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ak-links-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+  }
 }
 body.ak-projects-page .bottom-btn #to-top {
   display: none !important;
