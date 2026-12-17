@@ -5346,6 +5346,17 @@ body.ak-home-page main::-webkit-scrollbar {
   background: var(--theme-bg-soft);
   text-align: center;
 }
+.ak-home .ak-home-link-stats .ak-proj-item {
+  padding: 0.625rem 0.35rem;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+}
+@media (max-width: 768px) {
+  .ak-home .ak-home-link-stats .ak-proj-item {
+    white-space: normal;
+    padding: 0.625rem 0.5rem;
+  }
+}
 .ak-home .ak-proj-num {
   font-family: 'Sarasa Mono SC', '等距更纱黑体 SC', 'Sarasa Fixed SC', 'JetBrains Mono', monospace !important;
   font-weight: 700;
