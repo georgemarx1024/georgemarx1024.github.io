@@ -5717,6 +5717,18 @@ body.ak-links-page .bottom-btn #to-top {
   margin: 0;
   object-fit: cover;
 }
+.ak-link-avatar-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--ak-about-muted);
+}
 .ak-link-avatar-mask {
   position: absolute;
   inset: 0;
@@ -5779,7 +5791,7 @@ body.ak-links-page .bottom-btn #to-top {
 }
 .ak-link-name {
   display: -webkit-box;
-  -webkit-line-clamp: 1;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   font-size: 0.875rem;
