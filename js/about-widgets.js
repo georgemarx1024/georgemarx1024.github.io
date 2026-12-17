@@ -67,9 +67,8 @@
       var visits = s.pageviews.value || 0
       var users = s.visitors ? s.visitors.value || 0 : null
       var text = visits + ' 次访问'
-      if ((key === 'today' || key === 'yesterday') && users !== null) {
-        text = users + ' 名用户，' + text
-      }
+      // 四个方块都显示用户数 + 浏览量（原来只有今天/昨天带用户数）
+      if (users !== null) text = users + ' 名用户，' + text
       el.textContent = text
     }
 
@@ -80,8 +79,13 @@
       pageUrl = decodeURIComponent(pageUrl)
     } catch (e) {}
 
-    function stats(wid, tok, startAt, endAt, cb) {
-      fetch(UMAMI_BASE + '/api/websites/' + wid + '/stats?startAt=' + startAt + '&endAt=' + endAt + '&url=' + encodeURIComponent(pageUrl), {
+    // url 传空 = 不带 url 过滤，即整个站点的汇总（首页 / 博客列表 / 文章 / 项目 /
+    // 文学作品 / 链接 / 关于 全部算进去）。
+    // 「关于博客」那四个方块用汇总数；标题下的「浏览」仍是本页自己的浏览数。
+    function stats(wid, tok, startAt, endAt, cb, url) {
+      var q = UMAMI_BASE + '/api/websites/' + wid + '/stats?startAt=' + startAt + '&endAt=' + endAt
+      if (url) q += '&url=' + encodeURIComponent(url)
+      fetch(q, {
         headers: { 'x-umami-share-token': tok },
       })
         .then(function (r) { return r.json() })
@@ -98,7 +102,7 @@
         if (pvEl) {
           stats(wid, tok, 0, Date.now(), function (s) {
             if (s && s.pageviews) pvEl.textContent = String(s.pageviews.value || 0)
-          })
+          }, pageUrl)
         }
         Object.keys(ranges).forEach(function (key) {
           var rg = ranges[key]
