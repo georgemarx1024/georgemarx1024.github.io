@@ -5432,7 +5432,7 @@ body.ak-home-page main::-webkit-scrollbar {
   box-sizing: border-box;
   margin-top: auto;
   padding: 0.35rem 2rem 0.35rem;
-  border-top: 1px solid var(--theme-border-soft);
+  box-shadow: inset 0 1px 0 var(--theme-border-soft);
   font-size: 0.8rem;
   color: var(--theme-unimportant);
 }
@@ -5445,6 +5445,7 @@ body.ak-home-page main::-webkit-scrollbar {
   gap: 0.45rem 0.85rem;
   min-width: 0;
   line-height: 1.5;
+  transform: translateY(0.625px);
 }
 .ak-home-shell .ak-home-brand,
 .ak-about-shell .ak-home-brand,
@@ -5563,6 +5564,26 @@ body.ak-home-page main::-webkit-scrollbar {
 .ak-blog-shell .ak-home-social:hover {
   background-color: transparent;
   transform: translateY(-2px);
+}
+.ak-home-shell .ak-home-social.is-github svg,
+.ak-about-shell .ak-home-social.is-github svg,
+.ak-blog-shell .ak-home-social.is-github svg {
+  transform: translateY(-0.25px);
+}
+.ak-home-shell .ak-home-social.is-telegram svg,
+.ak-about-shell .ak-home-social.is-telegram svg,
+.ak-blog-shell .ak-home-social.is-telegram svg {
+  transform: translateY(-1.5px);
+}
+.ak-home-shell .ak-home-social.is-bilibili svg,
+.ak-about-shell .ak-home-social.is-bilibili svg,
+.ak-blog-shell .ak-home-social.is-bilibili svg {
+  transform: translateY(-0.25px);
+}
+.ak-home-shell .ak-home-social.is-coolapk svg,
+.ak-about-shell .ak-home-social.is-coolapk svg,
+.ak-blog-shell .ak-home-social.is-coolapk svg {
+  transform: translateY(-1px);
 }
 .ak-home-shell .ak-home-social.is-github:hover,
 .ak-about-shell .ak-home-social.is-github:hover,
