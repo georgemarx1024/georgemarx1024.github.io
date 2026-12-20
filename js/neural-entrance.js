@@ -1,0 +1,261 @@
+/* 首访神经连接动画：Canvas 线框球，不依赖 WebGL、CDN 或视频资源。 */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var el = document.getElementById('ak-neural');
+  if (!el) return;
+  if (!root.classList.contains('ak-entrance')) {
+    el.remove();
+    return;
+  }
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var duration = reduce ? 200 : Math.max(1000, Math.min(10000, Number(el.dataset.duration) || 4200));
+  var start = performance.now();
+  var shown = 0;
+  var target = 0;
+  var loaded = false;
+  var closing = false;
+  var disposed = false;
+  var raf = 0;
+  var finishTimer = 0;
+  var graceTimer = 0;
+  var safetyTimer = 0;
+  var images = [];
+  var fontsReady = false;
+  var resourcesDoneAt = 0;
+  var stage = el.querySelector('.ak-neural-stage');
+  var sphere = el.querySelector('.ak-neural-ball');
+  var mesh = el.querySelector('.ak-neural-mesh');
+  var dust = el.querySelector('.ak-neural-dust');
+  var ctx = mesh.getContext('2d');
+  var sky = dust.getContext('2d');
+  var left = el.querySelector('.ak-neural-half.is-left');
+  var right = el.querySelector('.ak-neural-half.is-right');
+  var pctLeft = el.querySelector('.ak-neural-pct.is-left');
+  var pctRight = el.querySelector('.ak-neural-pct.is-right');
+  var size = 0;
+  var width = 0;
+  var height = 0;
+  var ratio = Math.min(window.devicePixelRatio || 1, 2);
+  var seed = 317;
+  function random() {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return seed / 4294967296;
+  }
+  function normalize(p) {
+    var length = Math.hypot(p[0], p[1], p[2]);
+    return p.map(function (v) { return v / length; });
+  }
+
+  // 细分二十面体 + 局部面心，生成真实三角面，不用经纬圈冒充网络球。
+  var phi = (1 + Math.sqrt(5)) / 2;
+  var points = [
+    [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+    [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+    [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+  ].map(normalize);
+  var baseFaces = [
+    [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+    [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+    [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+    [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+  ];
+  var midpoints = {};
+  function midpoint(a, b) {
+    var key = Math.min(a, b) + ':' + Math.max(a, b);
+    if (midpoints[key] !== undefined) return midpoints[key];
+    midpoints[key] = points.length;
+    points.push(normalize(points[a].map(function (v, i) { return (v + points[b][i]) / 2; })));
+    return midpoints[key];
+  }
+  var faces = [];
+  baseFaces.forEach(function (f) {
+    var a = midpoint(f[0], f[1]);
+    var b = midpoint(f[1], f[2]);
+    var c = midpoint(f[2], f[0]);
+    faces.push([f[0], a, c], [f[1], b, a], [f[2], c, b], [a, b, c]);
+  });
+  var refined = [];
+  faces.forEach(function (f, index) {
+    if (index % 4 !== 1) { refined.push(f); return; }
+    var center = points.length;
+    points.push(normalize([0, 1, 2].map(function (i) {
+      return (points[f[0]][i] + points[f[1]][i] + points[f[2]][i]) / 3;
+    })));
+    refined.push([f[0], f[1], center], [f[1], f[2], center], [f[2], f[0], center]);
+  });
+  var edgeMap = {};
+  var edges = [];
+  refined.forEach(function (f) {
+    [[f[0], f[1]], [f[1], f[2]], [f[2], f[0]]].forEach(function (e) {
+      var key = Math.min(e[0], e[1]) + ':' + Math.max(e[0], e[1]);
+      if (!edgeMap[key]) { edgeMap[key] = true; edges.push(e); }
+    });
+  });
+  points = points.map(function (p) {
+    var q = normalize(p.map(function (v) { return v + (random() - 0.5) * 0.14; }));
+    var radius = 0.98 + random() * 0.045;
+    return q.map(function (v) { return v * radius; });
+  });
+  var stars = Array.from({ length: 95 }, function () {
+    return { x: random(), y: random(), r: 0.35 + random() * 1.1, alpha: 0.12 + random() * 0.35, speed: 0.3 + random() * 0.7 };
+  });
+
+  function resize() {
+    size = sphere.getBoundingClientRect().width;
+    width = stage.clientWidth;
+    height = stage.clientHeight;
+    mesh.width = Math.round(size * ratio);
+    mesh.height = Math.round(size * ratio);
+    dust.width = Math.round(width * ratio);
+    dust.height = Math.round(height * ratio);
+    if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (sky) sky.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  function drawMesh(time) {
+    if (!ctx || !size) return;
+    ctx.clearRect(0, 0, size, size);
+    var angle = reduce ? 0.35 : 0.35 - time * 0.00023;
+    var tilt = 0.19;
+    var projected = points.map(function (p) {
+      var x = p[0] * Math.cos(angle) + p[2] * Math.sin(angle);
+      var z = -p[0] * Math.sin(angle) + p[2] * Math.cos(angle);
+      var y = p[1] * Math.cos(tilt) - z * Math.sin(tilt);
+      z = p[1] * Math.sin(tilt) + z * Math.cos(tilt);
+      var perspective = 3.8 / (3.8 - z * 0.16);
+      return { x: size / 2 + x * size * 0.455 * perspective, y: size / 2 + y * size * 0.455 * perspective, z: z };
+    });
+    var sorted = edges.slice().sort(function (a, b) {
+      return projected[a[0]].z + projected[a[1]].z - projected[b[0]].z - projected[b[1]].z;
+    });
+    ctx.lineCap = 'round';
+    sorted.forEach(function (edge) {
+      var a = projected[edge[0]], b = projected[edge[1]];
+      var depth = Math.max(0, Math.min(1, ((a.z + b.z) / 2 + 1) / 2));
+      ctx.strokeStyle = 'rgba(244,218,33,' + (0.07 + 0.85 * depth * depth).toFixed(3) + ')';
+      ctx.lineWidth = 0.6 + depth * 1.25;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+    });
+    projected.forEach(function (p, i) {
+      var depth = Math.max(0, (p.z + 1) / 2);
+      var pulse = reduce ? 1 : 0.84 + Math.sin(time * 0.002 + i) * 0.16;
+      ctx.fillStyle = 'rgba(255,232,37,' + (0.1 + depth * depth * 0.9 * pulse).toFixed(3) + ')';
+      ctx.shadowColor = '#edcf2d'; ctx.shadowBlur = depth > 0.7 ? 5 : 0;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 0.7 + depth * 1.55, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.shadowBlur = 0;
+  }
+  function drawDust(time) {
+    if (!sky || !width) return;
+    sky.clearRect(0, 0, width, height);
+    stars.forEach(function (s, i) {
+      var y = (s.y * height - (reduce ? 0 : time * 0.002 * s.speed) + height) % height;
+      var alpha = s.alpha * (reduce ? 1 : 0.7 + 0.3 * Math.sin(time * 0.0006 + i));
+      sky.fillStyle = 'rgba(222,226,230,' + alpha.toFixed(3) + ')';
+      sky.beginPath(); sky.arc(s.x * width, y, s.r, 0, Math.PI * 2); sky.fill();
+    });
+  }
+  function drawProgress(time) {
+    var p = Math.min(100, Math.max(0, shown));
+    var percent = Math.round(p) + '%';
+    left.style.width = right.style.width = (p / 2).toFixed(3) + '%';
+    // 文字始终在自己这一侧；两侧黄线在正中间接上（100%）时只留一个居中的 100%
+    var full = p >= 99.5;
+    var offset = full ? '50%' : 'clamp(8px, ' + (p / 2).toFixed(3) + '%, calc(50% - 38px))';
+    pctLeft.style.left = offset;
+    pctRight.style.right = offset;
+    pctRight.style.display = full ? 'none' : '';
+    pctLeft.textContent = pctRight.textContent = percent;
+    if (!reduce) {
+      left.style.setProperty('--spark', ((time * 0.05) % 100) + '%');
+      right.style.setProperty('--spark', ((time * 0.05 + 42) % 100) + '%');
+    }
+  }
+  function cleanup() {
+    if (disposed) return;
+    disposed = true;
+    cancelAnimationFrame(raf);
+    clearTimeout(safetyTimer);
+    clearTimeout(finishTimer);
+    clearInterval(graceTimer);
+    window.removeEventListener('resize', resize);
+    window.removeEventListener('load', finish);
+    window.removeEventListener('pageshow', onPageShow);
+    document.removeEventListener('DOMContentLoaded', collect);
+    images.forEach(function (im) {
+      im.removeEventListener('load', sync);
+      im.removeEventListener('error', sync);
+    });
+    el.remove();
+    root.classList.remove('ak-entrance');
+    window.dispatchEvent(new Event('ak:entrance-complete'));
+  }
+  function close() {
+    if (closing || disposed) return;
+    closing = true;
+    el.classList.add('connected');
+    finishTimer = window.setTimeout(function () {
+      el.classList.add('done');
+      finishTimer = window.setTimeout(cleanup, reduce ? 100 : 700);
+    }, reduce ? 80 : 450);
+  }
+  function frame(now) {
+    if (disposed) return;
+    var elapsed = now - start;
+    // 页面资源进度是上限；最短演出时间仅用于平滑呈现，不伪装下载速率。
+    var presentation = Math.min(100, Math.pow(Math.min(1, elapsed / duration), 1.18) * 100);
+    shown = Math.max(shown, Math.min(target, presentation));
+    drawProgress(elapsed);
+    drawMesh(elapsed);
+    drawDust(elapsed);
+    if (loaded && shown >= 100) close();
+    raf = requestAnimationFrame(frame);
+  }
+  function sync() {
+    if (disposed || loaded) return;
+    var done = images.filter(function (im) { return im.complete; }).length + (fontsReady ? 1 : 0);
+    var total = images.length + 1;
+    target = Math.max(target, 25 + 70 * done / total);
+    if (done === total) resourcesDoneAt = resourcesDoneAt || performance.now();
+  }
+  function collect() {
+    if (disposed) return;
+    target = Math.max(target, 25);
+    images = Array.from(document.images).filter(function (im) {
+      return im.getAttribute('loading') !== 'lazy' && !!im.getAttribute('src');
+    });
+    images.forEach(function (im) {
+      if (!im.complete) { im.addEventListener('load', sync); im.addEventListener('error', sync); }
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { fontsReady = true; sync(); }, function () { fontsReady = true; sync(); });
+    } else fontsReady = true;
+    sync();
+  }
+  function finish() {
+    if (disposed || loaded) return;
+    loaded = true;
+    target = 100;
+    clearInterval(graceTimer);
+  }
+  function onPageShow(e) { if (e.persisted) cleanup(); }
+  resize();
+  raf = requestAnimationFrame(frame);
+  window.addEventListener('resize', resize);
+  window.addEventListener('pageshow', onPageShow);
+  window.addEventListener('load', finish, { once: true });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', collect, { once: true });
+  else collect();
+  if (document.readyState === 'complete') finish();
+  graceTimer = window.setInterval(function () {
+    if (resourcesDoneAt && performance.now() - resourcesDoneAt > 2000) finish();
+  }, 400);
+  safetyTimer = window.setTimeout(function () {
+    finish();
+    // 后台标签页 rAF 被暂停时也必须释放遮罩。
+    shown = 100;
+    drawProgress(12000);
+    close();
+  }, 12000);
+})();
