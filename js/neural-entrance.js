@@ -102,6 +102,100 @@
     return { x: random(), y: random(), r: 0.35 + random() * 1.1, alpha: 0.12 + random() * 0.35, speed: 0.3 + random() * 0.7 };
   });
 
+  // 亮暗是画面中的固定分区：左约 1/3 亮，右约 2/3 暗；不随球转到右边。
+  function viewLight(x) {
+    var horizontal = (x / size - 0.045) / 0.91;
+    var transition = Math.max(0, Math.min(1, (horizontal - 0.29) / 0.10));
+    transition = transition * transition * (3 - 2 * transition);
+    return 1 - transition * 0.72;
+  }
+  function edgeAlpha(x, z) {
+    var depth = Math.max(0, Math.min(1, (z + 1) / 2));
+    return (0.07 + 0.85 * depth * depth) * viewLight(x);
+  }
+
+  // 随机“透明光泽”仅擦淡 mesh 的已有线框/节点，不绘制实体圆，不作用于进度线。
+  var sheens = [];
+  var nextSheenAt = 250 + Math.random() * 450;
+  function surfacePoint() {
+    var x, y;
+    do {
+      x = Math.random() * 1.64 - 0.82;
+      y = Math.random() * 1.64 - 0.82;
+    } while (x * x + y * y > 0.82 * 0.82);
+    return { x: x, y: y };
+  }
+  function moveSheen(s, time) {
+    // 每个光斑独立抽取 0–360° 航向和速度，不是固定扫光，也不是原地闪烁。
+    var distance = s.speed * Math.max(0, Math.min(0.05, (time - s.updated) / 1000));
+    s.updated = time;
+    var limit = 0.82;
+    for (var bounce = 0; distance > 0 && bounce < 4; bounce++) {
+      var vx = Math.cos(s.direction), vy = Math.sin(s.direction);
+      var x = s.position.x + vx * distance, y = s.position.y + vy * distance;
+      if (x * x + y * y <= limit * limit) {
+        s.position = { x: x, y: y };
+        break;
+      }
+      // 到达球面投影边界后向内反射，剩余路程继续走；不会瞬移或跑出球体。
+      var dot = s.position.x * vx + s.position.y * vy;
+      var hit = Math.max(0, -dot + Math.sqrt(Math.max(0,
+        dot * dot + limit * limit - s.position.x * s.position.x - s.position.y * s.position.y)));
+      var hx = s.position.x + vx * hit, hy = s.position.y + vy * hit;
+      var length = Math.hypot(hx, hy);
+      var nx = hx / length, ny = hy / length;
+      var normalSpeed = vx * nx + vy * ny;
+      s.direction = Math.atan2(vy - 2 * normalSpeed * ny, vx - 2 * normalSpeed * nx);
+      s.position = { x: nx * (limit - 0.000001), y: ny * (limit - 0.000001) };
+      distance = Math.max(0, distance - hit);
+    }
+  }
+  function drawSheens(time) {
+    if (reduce) return;
+    sheens = sheens.filter(function (s) { return time - s.start < s.life; });
+    if (time >= nextSheenAt) {
+      if (sheens.length < 3) {
+        sheens.push({
+          start: time,
+          life: 1400 + Math.random() * 1600,
+          position: surfacePoint(),
+          updated: time,
+          direction: Math.random() * Math.PI * 2,
+          speed: 0.28 + Math.random() * 0.22,
+          radius: 0.095 + Math.random() * 0.065,
+          angle: Math.random() * Math.PI,
+          strength: 0.55 + Math.random() * 0.25
+        });
+      }
+      nextSheenAt = time + 450 + Math.random() * 850;
+    }
+    if (!sheens.length) return;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(size / 2, size / 2, size * 0.475, 0, Math.PI * 2);
+    ctx.clip();
+    // destination-out 只改变当前球体 Canvas 的 alpha，背景、卡片和进度线不受影响。
+    ctx.globalCompositeOperation = 'destination-out';
+    sheens.forEach(function (s) {
+      moveSheen(s, time);
+      var phase = Math.max(0, Math.min(1, (time - s.start) / s.life));
+      var envelope = Math.pow(Math.sin(Math.PI * phase), 2);
+      var radius = size * s.radius;
+      ctx.save();
+      ctx.translate(size / 2 + s.position.x * size * 0.455, size / 2 + s.position.y * size * 0.455);
+      ctx.rotate(s.angle + phase * 0.35);
+      ctx.scale(1, 0.58);
+      var sheen = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      sheen.addColorStop(0, 'rgba(0,0,0,' + (s.strength * envelope).toFixed(3) + ')');
+      sheen.addColorStop(0.45, 'rgba(0,0,0,' + (s.strength * envelope * 0.48).toFixed(3) + ')');
+      sheen.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
+      ctx.restore();
+    });
+    ctx.restore();
+  }
+
   function resize() {
     size = sphere.getBoundingClientRect().width;
     width = stage.clientWidth;
@@ -133,18 +227,27 @@
     sorted.forEach(function (edge) {
       var a = projected[edge[0]], b = projected[edge[1]];
       var depth = Math.max(0, Math.min(1, ((a.z + b.z) / 2 + 1) / 2));
-      ctx.strokeStyle = 'rgba(244,218,33,' + (0.07 + 0.85 * depth * depth).toFixed(3) + ')';
-      ctx.lineWidth = 0.6 + depth * 1.25;
+      // 长边跨越分区时逐点过渡，避免整条边突然变亮或变暗。
+      var gradient = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+      [0, 0.25, 0.5, 0.75, 1].forEach(function (fraction) {
+        var x = a.x + (b.x - a.x) * fraction;
+        var z = a.z + (b.z - a.z) * fraction;
+        gradient.addColorStop(fraction, 'rgba(244,218,33,' + edgeAlpha(x, z).toFixed(3) + ')');
+      });
+      ctx.strokeStyle = gradient;
+      ctx.lineWidth = 0.6 + depth * 0.9 + viewLight((a.x + b.x) / 2) * 0.3;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
     });
     projected.forEach(function (p, i) {
       var depth = Math.max(0, (p.z + 1) / 2);
       var pulse = reduce ? 1 : 0.84 + Math.sin(time * 0.002 + i) * 0.16;
-      ctx.fillStyle = 'rgba(255,232,37,' + (0.1 + depth * depth * 0.9 * pulse).toFixed(3) + ')';
-      ctx.shadowColor = '#edcf2d'; ctx.shadowBlur = depth > 0.7 ? 5 : 0;
+      var light = viewLight(p.x);
+      ctx.fillStyle = 'rgba(255,232,37,' + ((0.1 + depth * depth * 0.9 * pulse) * light).toFixed(3) + ')';
+      ctx.shadowColor = '#edcf2d'; ctx.shadowBlur = depth > 0.7 && light > 0.7 ? 5 : 0;
       ctx.beginPath(); ctx.arc(p.x, p.y, 0.7 + depth * 1.55, 0, Math.PI * 2); ctx.fill();
     });
     ctx.shadowBlur = 0;
+    drawSheens(time);
   }
   function drawDust(time) {
     if (!sky || !width) return;
@@ -167,10 +270,6 @@
     pctRight.style.right = offset;
     pctRight.style.display = full ? 'none' : '';
     pctLeft.textContent = pctRight.textContent = percent;
-    if (!reduce) {
-      left.style.setProperty('--spark', ((time * 0.05) % 100) + '%');
-      right.style.setProperty('--spark', ((time * 0.05 + 42) % 100) + '%');
-    }
   }
   function cleanup() {
     if (disposed) return;

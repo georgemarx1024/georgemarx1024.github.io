@@ -5883,15 +5883,6 @@ body.ak-links-page .bottom-btn #to-top {
 .ak-neural .ak-neural-half.is-right {
   right: 0;
 }
-.ak-neural .ak-neural-half:after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--spark, 0%);
-  width: 32px;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(8,9,9,0.85), transparent);
-}
 .ak-neural .ak-neural-pct {
   position: absolute;
   bottom: 7px;
