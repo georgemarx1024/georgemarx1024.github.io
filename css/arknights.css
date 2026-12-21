@@ -5896,7 +5896,7 @@ body.ak-links-page .bottom-btn #to-top {
   position: absolute;
   bottom: 7px;
   line-height: 1;
-  font-family: 'Sarasa Mono SC', '等距更纱黑体 SC', 'Sarasa Fixed SC', 'JetBrains Mono', monospace !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Microsoft YaHei', sans-serif !important;
   font-size: clamp(12px, 1.02vw, 21px);
   font-variant-numeric: tabular-nums;
   color: #f0dd3e;

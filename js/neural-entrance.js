@@ -202,7 +202,9 @@
   }
   function frame(now) {
     if (disposed) return;
-    var elapsed = now - start;
+    // rAF 传入的是「这一帧的开始时刻」，可能早于脚本执行时记下的 start（同一帧内），
+    // 不夹到 0 会让 elapsed 变负 → Math.pow(负, 1.18) = NaN → 进度显示成 NaN%
+    var elapsed = Math.max(0, now - start);
     // 页面资源进度是上限；最短演出时间仅用于平滑呈现，不伪装下载速率。
     var presentation = Math.min(100, Math.pow(Math.min(1, elapsed / duration), 1.18) * 100);
     shown = Math.max(shown, Math.min(target, presentation));
