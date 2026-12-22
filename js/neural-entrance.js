@@ -263,12 +263,14 @@
     var p = Math.min(100, Math.max(0, shown));
     var percent = Math.round(p) + '%';
     left.style.width = right.style.width = (p / 2).toFixed(3) + '%';
-    // 文字始终在自己这一侧；两侧黄线在正中间接上（100%）时只留一个居中的 100%
-    var full = p >= 99.5;
-    var offset = full ? '50%' : 'clamp(8px, ' + (p / 2).toFixed(3) + '%, calc(50% - 38px))';
+    // 两个数字各自贴着自己这一侧的线端，位置只由进度算出来、连续变化（不做开关式跳转）：
+    // 两侧黄线在正中接上（100%）时，它们一路滑到正中。
+    // 数字与黄线的透明度全程不变（不随进度、也不随任何别的元素变化）；
+    // 到 100% 两个数字正好完全重合，这时只留左边那个（右边那个隐藏），视觉上没有跳变
+    var offset = 'clamp(8px, ' + (p / 2).toFixed(3) + '%, 50%)';
     pctLeft.style.left = offset;
     pctRight.style.right = offset;
-    pctRight.style.display = full ? 'none' : '';
+    pctRight.style.visibility = p >= 100 ? 'hidden' : '';
     pctLeft.textContent = pctRight.textContent = percent;
   }
   function cleanup() {
