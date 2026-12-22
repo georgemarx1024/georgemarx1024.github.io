@@ -30,6 +30,9 @@
   var dust = el.querySelector('.ak-neural-dust');
   var ctx = mesh.getContext('2d');
   var sky = dust.getContext('2d');
+  var sheenMask = document.createElement('canvas');
+  sheenMask.className = 'ak-neural-sheen-mask';
+  var sheenCtx = sheenMask.getContext('2d');
   var left = el.querySelector('.ak-neural-half.is-left');
   var right = el.querySelector('.ak-neural-half.is-right');
   var pctLeft = el.querySelector('.ak-neural-pct.is-left');
@@ -116,14 +119,31 @@
 
   // 随机“透明光泽”仅擦淡 mesh 的已有线框/节点，不绘制实体圆，不作用于进度线。
   var sheens = [];
-  var nextSheenAt = 250 + Math.random() * 450;
-  function surfacePoint() {
+  var sheenBoundary = -1 / 3;
+  function surfacePoint(region) {
     var x, y;
     do {
       x = Math.random() * 1.64 - 0.82;
       y = Math.random() * 1.64 - 0.82;
-    } while (x * x + y * y > 0.82 * 0.82);
+    } while (x * x + y * y > 0.82 * 0.82 ||
+      (region === 'left' ? x >= sheenBoundary : x <= sheenBoundary));
     return { x: x, y: y };
+  }
+  function replenishSheens(region, count, time) {
+    var existing = sheens.filter(function (s) { return s.region === region; }).length;
+    while (existing++ < count) {
+      sheens.push({
+        region: region,
+        start: time,
+        life: 1800 + Math.random() * 1600,
+        position: surfacePoint(region),
+        updated: time,
+        direction: Math.random() * Math.PI * 2,
+        speed: 0.28 + Math.random() * 0.22,
+        radius: 0.065 + Math.random() * 0.035,
+        angle: Math.random() * Math.PI
+      });
+    }
   }
   function moveSheen(s, time) {
     // 每个光斑独立抽取 0–360° 航向和速度，不是固定扫光，也不是原地闪烁。
@@ -132,67 +152,80 @@
     var limit = 0.82;
     for (var bounce = 0; distance > 0 && bounce < 4; bounce++) {
       var vx = Math.cos(s.direction), vy = Math.sin(s.direction);
-      var x = s.position.x + vx * distance, y = s.position.y + vy * distance;
-      if (x * x + y * y <= limit * limit) {
-        s.position = { x: x, y: y };
+      var dot = s.position.x * vx + s.position.y * vy;
+      var circleHit = Math.max(0, -dot + Math.sqrt(Math.max(0,
+        dot * dot + limit * limit - s.position.x * s.position.x - s.position.y * s.position.y)));
+      var towardSplit = s.region === 'left' ? vx > 0 : vx < 0;
+      var splitHit = towardSplit ? Math.max(0, (sheenBoundary - s.position.x) / vx) : Infinity;
+      var hit = Math.min(circleHit, splitHit);
+      if (distance <= hit) {
+        s.position = { x: s.position.x + vx * distance, y: s.position.y + vy * distance };
         break;
       }
-      // 到达球面投影边界后向内反射，剩余路程继续走；不会瞬移或跑出球体。
-      var dot = s.position.x * vx + s.position.y * vy;
-      var hit = Math.max(0, -dot + Math.sqrt(Math.max(0,
-        dot * dot + limit * limit - s.position.x * s.position.x - s.position.y * s.position.y)));
+      // 在圆边界或左右分区边界向内反射，两侧都持续保留足量光斑。
       var hx = s.position.x + vx * hit, hy = s.position.y + vy * hit;
-      var length = Math.hypot(hx, hy);
-      var nx = hx / length, ny = hy / length;
-      var normalSpeed = vx * nx + vy * ny;
-      s.direction = Math.atan2(vy - 2 * normalSpeed * ny, vx - 2 * normalSpeed * nx);
-      s.position = { x: nx * (limit - 0.000001), y: ny * (limit - 0.000001) };
+      if (splitHit <= circleHit) {
+        s.direction = Math.atan2(vy, -vx);
+        s.position = { x: sheenBoundary + (s.region === 'left' ? -0.000001 : 0.000001), y: hy };
+      } else {
+        var length = Math.hypot(hx, hy);
+        var nx = hx / length, ny = hy / length;
+        var normalSpeed = vx * nx + vy * ny;
+        s.direction = Math.atan2(vy - 2 * normalSpeed * ny, vx - 2 * normalSpeed * nx);
+        s.position = { x: nx * (limit - 0.000001), y: ny * (limit - 0.000001) };
+      }
       distance = Math.max(0, distance - hit);
     }
   }
   function drawSheens(time) {
-    if (reduce) return;
+    if (reduce || !sheenCtx) return;
     sheens = sheens.filter(function (s) { return time - s.start < s.life; });
-    if (time >= nextSheenAt) {
-      if (sheens.length < 3) {
-        sheens.push({
-          start: time,
-          life: 1400 + Math.random() * 1600,
-          position: surfacePoint(),
-          updated: time,
-          direction: Math.random() * Math.PI * 2,
-          speed: 0.28 + Math.random() * 0.22,
-          radius: 0.095 + Math.random() * 0.065,
-          angle: Math.random() * Math.PI,
-          strength: 0.55 + Math.random() * 0.25
-        });
-      }
-      nextSheenAt = time + 450 + Math.random() * 850;
-    }
-    if (!sheens.length) return;
+    replenishSheens('left', 4, time);
+    replenishSheens('right', 8, time);
+    // 先合并光斑遮罩，再按像素分区应用，左侧重叠也不会被反复擦暗。
+    var split = size / 2 + sheenBoundary * size * 0.455;
+    sheenCtx.clearRect(0, 0, size, size);
+    sheens.forEach(function (s) {
+      moveSheen(s, time);
+      var age = time - s.start;
+      var envelope = Math.max(0, Math.min(1, age / 260, (s.life - age) / 320));
+      envelope = envelope * envelope * (3 - 2 * envelope);
+      var radius = size * s.radius;
+      // 峰值落在一个真实像素的中心，不用扩大全透明区域来弥补亚像素偏移。
+      var centerX = size / 2 + s.position.x * size * 0.455;
+      var centerY = size / 2 + s.position.y * size * 0.455;
+      var pixelX = Math.floor(centerX * ratio);
+      pixelX = s.region === 'left' ? Math.min(pixelX, Math.ceil(split * ratio - 0.5) - 1) :
+        Math.max(pixelX, Math.floor(split * ratio - 0.5) + 1);
+      sheenCtx.save();
+      sheenCtx.translate((pixelX + 0.5) / ratio, (Math.floor(centerY * ratio) + 0.5) / ratio);
+      sheenCtx.rotate(s.angle + age * 0.00012);
+      sheenCtx.scale(1, 0.68);
+      var sheen = sheenCtx.createRadialGradient(0, 0, 0, 0, 0, radius);
+      sheen.addColorStop(0, 'rgba(255,255,255,' + envelope.toFixed(3) + ')');
+      sheen.addColorStop(0.18, 'rgba(255,255,255,' + (envelope * 0.78).toFixed(3) + ')');
+      sheen.addColorStop(0.40, 'rgba(255,255,255,' + (envelope * 0.45).toFixed(3) + ')');
+      sheen.addColorStop(0.68, 'rgba(255,255,255,' + (envelope * 0.15).toFixed(3) + ')');
+      sheen.addColorStop(1, 'rgba(255,255,255,0)');
+      sheenCtx.fillStyle = sheen;
+      sheenCtx.fillRect(-radius, -radius, radius * 2, radius * 2);
+      sheenCtx.restore();
+    });
     ctx.save();
     ctx.beginPath();
     ctx.arc(size / 2, size / 2, size * 0.475, 0, Math.PI * 2);
     ctx.clip();
-    // destination-out 只改变当前球体 Canvas 的 alpha，背景、卡片和进度线不受影响。
     ctx.globalCompositeOperation = 'destination-out';
-    sheens.forEach(function (s) {
-      moveSheen(s, time);
-      var phase = Math.max(0, Math.min(1, (time - s.start) / s.life));
-      var envelope = Math.pow(Math.sin(Math.PI * phase), 2);
-      var radius = size * s.radius;
-      ctx.save();
-      ctx.translate(size / 2 + s.position.x * size * 0.455, size / 2 + s.position.y * size * 0.455);
-      ctx.rotate(s.angle + phase * 0.35);
-      ctx.scale(1, 0.58);
-      var sheen = ctx.createRadialGradient(0, 0, 0, 0, 0, radius);
-      sheen.addColorStop(0, 'rgba(0,0,0,' + (s.strength * envelope).toFixed(3) + ')');
-      sheen.addColorStop(0.45, 'rgba(0,0,0,' + (s.strength * envelope * 0.48).toFixed(3) + ')');
-      sheen.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = sheen;
-      ctx.fillRect(-radius, -radius, radius * 2, radius * 2);
-      ctx.restore();
-    });
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, split, size); ctx.clip();
+    ctx.globalAlpha = 0.45; // 左 1/3 中心明显透淡，但至少保留约 55% 黄线 alpha。
+    ctx.drawImage(sheenMask, 0, 0, size, size);
+    ctx.restore();
+    ctx.save();
+    ctx.beginPath(); ctx.rect(split, 0, size - split, size); ctx.clip();
+    ctx.globalAlpha = 1; // 右 2/3 仅中心为完全透明峰值，向四周逐渐恢复黄线。
+    ctx.drawImage(sheenMask, 0, 0, size, size);
+    ctx.restore();
     ctx.restore();
   }
 
@@ -202,9 +235,12 @@
     height = stage.clientHeight;
     mesh.width = Math.round(size * ratio);
     mesh.height = Math.round(size * ratio);
+    sheenMask.width = Math.round(size * ratio);
+    sheenMask.height = Math.round(size * ratio);
     dust.width = Math.round(width * ratio);
     dust.height = Math.round(height * ratio);
     if (ctx) ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    if (sheenCtx) sheenCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (sky) sky.setTransform(ratio, 0, 0, ratio, 0, 0);
   }
   function drawMesh(time) {
