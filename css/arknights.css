@@ -5167,6 +5167,7 @@ body.ak-home-page main::-webkit-scrollbar {
   flex: 0 0 auto;
   min-width: 9rem;
   margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
