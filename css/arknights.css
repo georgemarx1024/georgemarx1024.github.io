@@ -5874,6 +5874,7 @@ body.ak-links-page .bottom-btn #to-top {
   top: 60%;
   height: clamp(2px, .24vh, 3px);
   pointer-events: none;
+  z-index: 5;
 }
 .ak-neural .ak-neural-half {
   display: block;
