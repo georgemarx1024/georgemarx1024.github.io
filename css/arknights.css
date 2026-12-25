@@ -6044,6 +6044,9 @@ body.ak-literature-page article {
 .ak-lit-item[href]:hover {
   background: rgba(255,255,255,0.06);
 }
+.ak-lit-item:not([href]) {
+  cursor: default;
+}
 .ak-lit-item .ak-lit-item-cat {
   white-space: nowrap;
   font-size: calc(var(--ak-lit-u) * 1.125);
@@ -6059,7 +6062,7 @@ body.ak-literature-page article {
   color: #d2d2d2;
 }
 .ak-lit-item .ak-lit-item-date {
-  font-family: Bender, 'Sarasa Gothic SC', sans-serif !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Sarasa Gothic', sans-serif !important;
   font-size: calc(var(--ak-lit-u) * 0.875);
   letter-spacing: 1px;
   color: #ababab;
@@ -6098,7 +6101,7 @@ body.ak-literature-page article {
   box-sizing: border-box;
   background: #585858;
   color: #d2d2d2;
-  font-family: Bender, 'Sarasa Gothic SC', sans-serif !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Sarasa Gothic', sans-serif !important;
   font-size: calc(var(--ak-lit-u) * 0.875);
   text-decoration: none;
   white-space: nowrap;
@@ -6151,14 +6154,14 @@ body.ak-literature-page article {
 }
 .ak-lit-feature-date {
   margin: calc(var(--ak-lit-u) * 1) 0 0;
-  font-family: Bender, 'Sarasa Gothic SC', sans-serif !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Sarasa Gothic', sans-serif !important;
   font-size: calc(var(--ak-lit-u) * 1);
   letter-spacing: 1px;
   color: #d2d2d2;
 }
 .ak-lit-feature-url {
   margin: calc(var(--ak-lit-u) * 0.5) 0 0;
-  font-family: Bender, 'Sarasa Gothic SC', sans-serif !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Sarasa Gothic', sans-serif !important;
   font-size: calc(var(--ak-lit-u) * 0.75);
   letter-spacing: 2px;
   color: #ababab;
@@ -6182,7 +6185,7 @@ body.ak-literature-page article {
   font-weight: 700;
 }
 .ak-lit-feature-btn .ak-lit-feature-btn-en {
-  font-family: Bender, 'Sarasa Gothic SC', sans-serif !important;
+  font-family: 'Sarasa Gothic SC', '更纱黑体 SC', 'Sarasa Gothic', sans-serif !important;
   font-size: calc(var(--ak-lit-u) * 0.875);
   margin-left: calc(var(--ak-lit-u) * 0.625);
 }
