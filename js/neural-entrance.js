@@ -4,6 +4,13 @@
   var root = document.documentElement;
   var el = document.getElementById('ak-neural');
   if (!el) return;
+  // 文学作品页走自己的入场加载页（.ak-lit-load，见 js/literature-entrance.js）：
+  // 这里把神经连接动画让出去，避免两套遮罩叠在一起
+  if (root.classList.contains('ak-lit-enter')) {
+    el.remove();
+    root.classList.remove('ak-entrance');
+    return;
+  }
   if (!root.classList.contains('ak-entrance')) {
     el.remove();
     return;

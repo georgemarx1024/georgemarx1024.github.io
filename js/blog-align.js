@@ -276,6 +276,7 @@
     else if (/^\/about\/?$/.test(path)) want = 'ak-about-page';
     else if (/^\/projects\/?$/.test(path)) want = 'ak-projects-page';
     else if (/^\/links\/?$/.test(path)) want = 'ak-links-page';
+    else if (/^\/literature\/?$/.test(path)) want = 'ak-literature-page';
     else if (/^\/blog(\/page\/\d+)?\/?$/.test(path)) want = 'ak-blog-list-page';
     else if (/^\/\d{4}\/\d{1,2}\/\d{1,2}\//.test(path)) want = 'ak-post-page';
     // 路径万一匹配不上（例如 /projects/index.html、老脚本、被改过的链接），
@@ -286,12 +287,13 @@
       else if (document.querySelector('#post-bg')) want = 'ak-post-page';
       else if (document.querySelector('.ak-projects-shell')) want = 'ak-projects-page';
       else if (document.querySelector('.ak-links-shell')) want = 'ak-links-page';
+      else if (document.querySelector('.ak-literature-shell')) want = 'ak-literature-page';
       else if (document.querySelector('.ak-home-shell')) want = 'ak-home-page';
       else if (document.querySelector('.ak-about-shell')) want = 'ak-about-page';
     }
     var body = document.body;
     if (!body) return;
-    ['ak-home-page', 'ak-about-page', 'ak-projects-page', 'ak-links-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
+    ['ak-home-page', 'ak-about-page', 'ak-projects-page', 'ak-links-page', 'ak-literature-page', 'ak-blog-list-page', 'ak-post-page'].forEach(function (c) {
       body.classList.toggle(c, want === c);
     });
     syncFooterPlacement();
