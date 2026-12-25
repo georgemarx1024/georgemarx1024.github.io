@@ -6334,7 +6334,8 @@ html.ak-lit-enter .ak-lit-load::after {
 .ak-lit-load-core {
   position: absolute;
   right: 3.1em;
-  bottom: 1.66em;
+  top: 0;
+  transform: translateY(calc(-100% - 1.66em));
   color: #fffa00;
   white-space: nowrap;
 }

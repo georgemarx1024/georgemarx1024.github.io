@@ -6,7 +6,7 @@
  *   · 直接打开 / 刷新 / 浏览器前进后退到该页
  *
  * 画面（见 layout/includes/loading.pug + css/_custom/literature.styl）：
- *   右侧黄色竖条随真实加载进度生长（从上往下）、右下角黄色百分比同步跳，
+ *   右侧黄色竖条随真实加载进度生长（从上往下），黄色百分比跟着柱尖一起往下滑，
  *   到 100% 后黄色从右向左扫过整屏并淡出，露出文学作品页。
  *
  * 进度模型（和原有 .ak-loading 同一套，绝不凭空上涨）：
@@ -24,6 +24,8 @@
 
   var fill = el.querySelector('.ak-lit-load-bar-fill');
   var num = el.querySelector('.ak-lit-load-num');
+  // 百分比整块：跟着进度条往下滑（CSS 里 top 0 + translateY 上挪自身高度，见 literature.styl）
+  var core = el.querySelector('.ak-lit-load-core');
 
   // ===== 版权行兼容层 =====
   // 现在的写法（loading.pug）是底栏同款 copyleft 标记 + 年份名字：
@@ -120,6 +122,9 @@
     var pct = Math.max(0, Math.min(100, shown));
     if (fill) fill.style.height = pct.toFixed(2) + '%';
     if (num) num.textContent = String(Math.round(pct));
+    // 百分比跟着进度条一起往下滑：锚点 top = 进度百分比，
+    // CSS 里那层 translateY 再把整块往上挪自身高度 + 1.66em，底边就压在填充柱尖端上方
+    if (core) core.style.top = pct.toFixed(2) + '%';
   }
 
   function tick() {
