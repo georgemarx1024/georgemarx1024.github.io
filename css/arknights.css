@@ -6033,6 +6033,9 @@ body.ak-literature-page article {
 }
 .ak-lit-list {
   margin-top: calc(var(--ak-lit-u) * 0.5);
+  display: flex;
+  flex-direction: column;
+  min-height: calc(var(--ak-lit-u) * 21.5);
 }
 .ak-lit-list[hidden] {
   display: none;
@@ -6047,6 +6050,14 @@ body.ak-literature-page article {
   color: inherit;
   text-decoration: none;
   transition: background-color 0.2s;
+}
+.ak-lit-item:hover {
+  background-color: transparent;
+  color: inherit;
+}
+.ak-lit-item:active {
+  background-color: transparent;
+  color: inherit;
 }
 .ak-lit-item[href]:hover {
   background: rgba(255,255,255,0.06);
@@ -6103,7 +6114,7 @@ body.ak-literature-page article {
   align-items: center;
   width: calc(var(--ak-lit-u) * 7.625);
   height: calc(var(--ak-lit-u) * 1.5);
-  margin-top: calc(var(--ak-lit-u) * 2);
+  margin-top: auto;
   padding: 0 calc(var(--ak-lit-u) * 0.625);
   box-sizing: border-box;
   background: #585858;
@@ -6267,6 +6278,9 @@ body.ak-literature-page article {
     height: auto;
     min-height: calc(var(--ak-lit-u) * 5);
     padding: calc(var(--ak-lit-u) * 0.5) 0;
+  }
+  .ak-lit-list {
+    min-height: calc(var(--ak-lit-u) * 18.5);
   }
   .ak-lit-item-body {
     width: auto;
