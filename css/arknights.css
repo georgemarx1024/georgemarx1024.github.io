@@ -5479,6 +5479,13 @@ body.ak-home-page main::-webkit-scrollbar {
   opacity: 0.85;
   transition: opacity 0.25s;
 }
+.ak-home-shell .ak-home-power.is-manus svg,
+.ak-about-shell .ak-home-power.is-manus svg,
+.ak-blog-shell .ak-home-power.is-manus svg,
+.ak-lit-shell .ak-home-power.is-manus svg {
+  width: 1.575em;
+  height: 1.575em;
+}
 .ak-home-shell .ak-home-power:hover,
 .ak-about-shell .ak-home-power:hover,
 .ak-blog-shell .ak-home-power:hover,
